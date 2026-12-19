@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Study Tracker</title>
+<style>
+:root{--bg:#070a18;--card:rgba(15,21,46,.74);--tx:#e8edff;--mut:#8a98c0;--ac:#4cc9f0;--ac2:#a78bfa;--ac3:#f472b6;--bd:rgba(110,140,255,.22)}
+body.light{--bg:#eef2fb;--card:rgba(255,255,255,.9);--tx:#14213d;--mut:#586a8f;--ac:#0284c7;--ac2:#7c3aed;--ac3:#db2777;--bd:rgba(80,100,200,.25)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+header h1{font-size:20px;margin:0;flex:1}
+nav button,.btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+nav button.off{background:transparent;color:var(--tx)}
+.btn.sec{background:var(--bd);color:var(--tx)}.btn.red{background:#e5484d}
+main{max-width:1000px;margin:20px auto;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid .card{margin:0}.big{font-size:28px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.timer{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+.item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}
+.item.done span.t{text-decoration:line-through;color:var(--mut)}.item .t{flex:1}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;color:#fff}
+.heat{display:grid;grid-template-rows:repeat(7,14px);grid-auto-flow:column;gap:3px;overflow-x:auto}
+.heat div{width:14px;height:14px;border-radius:3px;background:var(--bd)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.hide{display:none}small#st{color:var(--mut)}
+
+.ringwrap{position:relative;width:270px;height:270px;margin:10px auto}.ring{width:100%;height:100%}
+.rbg{fill:none;stroke:var(--bd);stroke-width:12}
+.rfg{fill:none;stroke:var(--ac);stroke-width:12;stroke-linecap:round;stroke-dasharray:615.75;stroke-dashoffset:615.75;transition:stroke-dashoffset .45s linear,stroke .3s}
+.rin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.rin .timer{font-size:42px;margin:0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}.g2 .card{margin:0}
+.ins{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
+
+body{font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;
+ background:radial-gradient(1200px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(76,201,240,.14),transparent 55%),var(--bg);
+ background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background-image:linear-gradient(rgba(76,201,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,201,240,.05) 1px,transparent 1px);background-size:44px 44px;
+ -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
+body.light::after{display:none}
+header,main{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:5;background:rgba(4,10,20,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);box-shadow:0 0 24px rgba(76,201,240,.12)}
+body.light header{background:rgba(255,255,255,.85)}
+header h1{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.2em;font-size:18px;color:var(--ac);text-shadow:0 0 12px var(--ac)}
+header h1 span{color:var(--ac2)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav button{background:transparent;color:var(--mut);border:0;border-bottom:2px solid transparent;border-radius:0;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+nav button.off{color:var(--mut)}nav button.off:hover{color:var(--tx);background:rgba(76,201,240,.07)}
+nav button:not(.off){color:var(--ac);border-bottom-color:var(--ac);text-shadow:0 0 10px var(--ac);background:rgba(76,201,240,.08)}
+.btn{background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:4px;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s;box-shadow:inset 0 0 8px rgba(76,201,240,.12)}
+.btn:hover{background:var(--ac);color:#02121a;box-shadow:0 0 16px var(--ac)}
+.btn.sec{color:var(--tx);border-color:var(--bd);box-shadow:none}.btn.sec:hover{border-color:var(--ac);background:rgba(76,201,240,.12);color:var(--tx);box-shadow:none}
+.btn.red{color:#fb7185;border-color:#fb7185;background:transparent}.btn.red:hover{background:#fb7185;color:#fff;box-shadow:0 0 16px #fb7185}
+.card{position:relative;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--bd);border-radius:6px;box-shadow:0 0 22px rgba(76,201,240,.06),inset 0 0 30px rgba(76,201,240,.03);transition:.25s}
+.card:hover{border-color:rgba(76,201,240,.45);box-shadow:0 0 26px rgba(76,201,240,.14)}
+.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--ac);pointer-events:none;opacity:.8}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card>b:first-child,.hero b.k{font-family:ui-monospace,"DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--ac)}
+.mut{color:var(--mut)}.grid .card .mut:first-child{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.big{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--tx);text-shadow:0 0 14px rgba(76,201,240,.55)}
+input,select,textarea{background:rgba(0,0,0,.28);border:1px solid var(--bd);border-radius:4px;color:var(--tx);transition:.2s}
+body.light input,body.light select,body.light textarea{background:rgba(255,255,255,.7)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 10px rgba(76,201,240,.4)}
+select option{background:#0a1626;color:#d6f4ff}body.light select option{background:#fff;color:#10243a}
+input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
+.bar{background:rgba(76,201,240,.1);height:8px;border-radius:2px}
+.bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 10px var(--ac);transition:width .6s}
+.item{border-bottom:1px solid var(--bd)}.item:hover{background:rgba(76,201,240,.04)}
+.tag{border-radius:2px;font-family:ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 8px rgba(255,255,255,.1)}
+.heat div{border-radius:2px;background:rgba(76,201,240,.07)}
+.heat div[style*=rgba]{box-shadow:0 0 6px rgba(76,201,240,.55)}
+.timer{font-family:ui-monospace,"DejaVu Sans Mono",monospace;text-shadow:0 0 18px rgba(76,201,240,.7)}
+.ringwrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(76,201,240,.1),transparent 65%);pointer-events:none}
+.rbg{stroke:rgba(76,201,240,.12)}.rfg{filter:drop-shadow(0 0 7px rgba(76,201,240,.8))}
+.rdeco{fill:none;stroke:var(--ac2);stroke-width:1;stroke-dasharray:2 7;opacity:.6;transform-origin:110px 110px;animation:spin 40s linear infinite}
+.rdeco2{fill:none;stroke:var(--ac);stroke-width:1;stroke-dasharray:30 12;opacity:.35;transform-origin:110px 110px;animation:spin 25s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.45}}
+section:not(.hide){animation:fade .35s ease}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,rgba(76,201,240,.1),rgba(167,139,250,.1)),var(--card)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.hgreet{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
+.hclock{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:44px;font-weight:700;color:var(--ac);text-shadow:0 0 18px var(--ac);line-height:1.1;margin:4px 0}
+.hdate{font-size:12px;letter-spacing:.18em;color:var(--mut);margin-bottom:12px}
+.hrank{font-family:ui-monospace,monospace;letter-spacing:.1em;margin-bottom:4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;margin-right:6px;animation:pulse 2s infinite}
+.minis{display:flex;gap:18px;justify-content:center}
+.mini{position:relative;width:128px;height:128px;text-align:center}.mini svg{width:100%;height:100%}
+.mbg{fill:none;stroke:rgba(76,201,240,.13);stroke-width:7}
+.mfg{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:263.9;transform:rotate(-90deg);transform-origin:50px 50px;transition:stroke-dashoffset .8s;filter:drop-shadow(0 0 5px var(--ac))}
+.mfg.q{stroke:var(--ac2);filter:drop-shadow(0 0 5px var(--ac2))}
+.mc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mc b{font-family:ui-monospace,monospace;font-size:18px}.mc span{font-size:9px;letter-spacing:.14em;color:var(--mut)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(76,201,240,.3);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+details>summary{cursor:pointer;list-style:none;outline:0}details>summary::-webkit-details-marker{display:none}
+.jtext{white-space:pre-wrap;padding:8px 0 4px;color:var(--tx);font-size:14px;line-height:1.55}
+.chip{font-size:11px;padding:1px 8px;border:1px solid var(--bd);border-radius:99px;color:var(--mut);margin-right:4px}
+.hgreet{font-size:15px}
+
+/* palette v2 */
+body{background:radial-gradient(1000px 600px at 85% -10%,rgba(167,139,250,.2),transparent 60%),radial-gradient(900px 600px at -10% 5%,rgba(76,201,240,.15),transparent 55%),radial-gradient(700px 500px at 50% 120%,rgba(244,114,182,.1),transparent 60%),var(--bg)}
+body.light{background:radial-gradient(900px 500px at 90% -10%,rgba(124,58,237,.12),transparent 60%),radial-gradient(800px 500px at -10% 0,rgba(2,132,199,.12),transparent 55%),var(--bg)}
+header{background:rgba(9,12,30,.82)}
+header h1{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+header h1 span{color:inherit}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),transparent 45%),var(--card);box-shadow:0 4px 24px rgba(0,0,0,.25),inset 0 0 30px rgba(110,140,255,.04)}
+body.light .card{background:var(--card);box-shadow:0 4px 18px rgba(60,80,160,.12)}
+.card:hover{border-color:rgba(167,139,250,.5);box-shadow:0 6px 28px rgba(110,100,255,.2)}
+.card::before,.card::after{border-color:var(--ac2)}
+.big{text-shadow:0 0 14px rgba(76,201,240,.35)}
+.bar i{background:linear-gradient(90deg,var(--ac),var(--ac2) 60%,var(--ac3));box-shadow:0 0 10px rgba(167,139,250,.6)}
+.hero{background:linear-gradient(120deg,rgba(76,201,240,.13),rgba(167,139,250,.14) 55%,rgba(244,114,182,.1)),var(--card)}
+.hgreet{color:var(--ac3)}.hclock{color:var(--tx);text-shadow:0 0 22px rgba(167,139,250,.6)}
+.rfg{filter:drop-shadow(0 0 7px rgba(76,201,240,.7))}
+.rin2bg{fill:none;stroke:rgba(244,114,182,.14);stroke-width:5}
+.rin2{fill:none;stroke:#f472b6;stroke-width:5;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;transition:stroke-dashoffset .45s linear,opacity .3s;filter:drop-shadow(0 0 5px rgba(244,114,182,.7))}
+.mfg{filter:drop-shadow(0 0 5px rgba(76,201,240,.7))}.mfg.q{stroke:var(--ac3);filter:drop-shadow(0 0 5px rgba(244,114,182,.7))}
+.btn:hover{background:var(--ac);color:#06101c;box-shadow:0 0 16px rgba(76,201,240,.6)}
+nav button:not(.off){background:rgba(167,139,250,.12);border-bottom-color:var(--ac2);color:var(--tx);text-shadow:none}
+.tag{box-shadow:none}
+::-webkit-scrollbar-thumb{background:rgba(167,139,250,.4)}
+</style></head><body>
+<header><h1>◈ STUDY<span>.OS</span></h1>
+<nav id="nav"></nav><button class="btn sec" onclick="toggleDark()">🌓</button><small id="st"></small></header>
+<main>
+<section id="p-dash">
+ <div class="card hero">
+  <div>
+   <div class="hgreet" id="hGreet"></div><div class="hclock" id="hTag" style="font-size:30px">A long way to go.</div><div class="hdate" id="hDate"></div>
+   <div class="hrank"><span class="dot"></span><b class="k" id="hRank"></b></div>
+   <div class="bar"><i id="xpBar" style="width:0"></i></div><div class="mut" id="xpTxt" style="margin-top:4px"></div>
+  </div>
+  <div class="minis">
+   <div class="mini"><svg viewBox="0 0 100 100"><circle class="mbg" cx="50" cy="50" r="42"/><circle id="rgSc" class="mfg" cx="50" cy="50" r="42"/></svg><div class="mc"><b id="rgSt">0m</b><span>STUDY</span></div></div>
+   <div class="mini"><svg viewBox="0 0 100 100"><circle class="mbg" cx="50" cy="50" r="42"/><circle id="rgQc" class="mfg q" cx="50" cy="50" r="42"/></svg><div class="mc"><b id="rgQt">0</b><span>QUESTIONS</span></div></div>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="mut">Today</div><div class="big" id="sToday">0m</div>
+   <div class="bar"><i id="goalBar" style="width:0"></i></div><div class="mut" id="goalTxt"></div></div>
+  <div class="card"><div class="mut">This week</div><div class="big" id="sWeek">0m</div></div>
+  <div class="card"><div class="mut">🔥 Streak</div><div class="big" id="sStreak">0</div></div>
+  <div class="card"><div class="mut">All time</div><div class="big" id="sAll">0h</div></div>
+  <div class="card"><div class="mut">✅ Questions today</div><div class="big" id="sQ">0</div>
+   <div class="bar"><i id="qBar" style="width:0"></i></div><div class="mut" id="qTxt"></div></div>
+ </div>
+ <div class="card"><b>Last 7 days</b><canvas id="chart" height="180" style="width:100%"></canvas></div>
+ <div class="card"><b>Last 16 weeks</b><div class="heat" id="heat" style="margin-top:8px"></div></div>
+ <div class="card"><b>By subject (all time)</b><div id="bySub"></div></div>
+ <div class="card"><b>Open to-dos</b><div id="dashTodo"></div></div>
+</section>
+
+<section id="p-timer" class="hide">
+ <div class="card">
+  <div class="row" style="justify-content:center"><select id="tSub"></select>
+   <select id="tMode" onchange="tick()"><option value="0">Stopwatch (fills daily goal)</option><option value="25">Pomodoro 25m</option><option value="50">Focus 50m</option><option value="90">Deep 90m</option><option value="c">Custom countdown</option><option value="b5">Break 5m</option><option value="b15">Break 15m</option></select></div>
+  <div class="row" style="justify-content:center"><span class="mut">Custom countdown</span><input type="number" id="tCustom" value="30" min="1" style="width:80px" onchange="tick()"><span class="mut">min</span></div>
+  <div class="ringwrap"><svg viewBox="0 0 220 220" class="ring"><circle class="rdeco" cx="110" cy="110" r="108"/><circle class="rin2bg" cx="110" cy="110" r="84"/><circle id="rin2" class="rin2" cx="110" cy="110" r="84" transform="rotate(-90 110 110)"/><circle class="rbg" cx="110" cy="110" r="98"/><circle id="rfg" class="rfg" cx="110" cy="110" r="98" transform="rotate(-90 110 110)"/></svg>
+   <div class="rin"><div class="timer" id="tDisp">00:00:00</div><div class="mut" id="tLbl"></div><div class="mut" id="tPct"></div></div></div>
+  <div class="mut" id="tToday" style="text-align:center"></div>
+  <div class="row" style="justify-content:center">
+   <button class="btn" id="tStart" onclick="timerStart()">Start</button>
+   <button class="btn sec" onclick="timerPause()">Pause</button>
+   <button class="btn red" onclick="timerStop()">Stop &amp; save</button></div>
+  <input id="tNote" placeholder="What are you studying? (optional)" style="width:100%">
+ </div>
+ <div class="card"><b>Add session manually</b>
+  <div class="row"><select id="mSub"></select><input type="date" id="mDate"><input type="number" id="mMin" placeholder="minutes" style="width:110px">
+  <input id="mNote" placeholder="note" style="flex:1"><button class="btn" onclick="addManual()">Add</button></div></div>
+ <div class="card"><b>Recent sessions</b><div id="sessList"></div></div>
+</section>
+
+<section id="p-q" class="hide">
+ <div class="grid">
+  <div class="card"><div class="mut">Today</div><div class="big" id="qToday">0</div></div>
+  <div class="card"><div class="mut">This week</div><div class="big" id="qWeek">0</div></div>
+  <div class="card"><div class="mut">Total solved</div><div class="big" id="qAll">0</div></div>
+  <div class="card"><div class="mut">Accuracy</div><div class="big" id="qAcc">-</div></div>
+ </div>
+ <div class="card"><b>Log solved questions</b>
+  <div class="row"><select id="qSub"></select><input type="date" id="qDate">
+  <input id="qTopic" placeholder="Topic / chapter" style="flex:1;min-width:140px">
+  <input type="number" id="qCount" placeholder="Solved" style="width:90px" min="1">
+  <input type="number" id="qCorrect" placeholder="Correct" style="width:90px" min="0">
+  <input id="qNote" placeholder="Note (source, mistakes...)" style="flex:1;min-width:140px">
+  <button class="btn" onclick="addQ()">Add</button></div>
+  <div class="mut">Correct is optional. Leave it empty if you don't want accuracy tracked for that entry.</div></div>
+ <div class="card"><b>Daily question goal</b>
+  <div class="row"><input type="number" id="qGoalIn" style="width:120px"><button class="btn" onclick="setQGoal()">Save</button></div></div>
+ <div class="card"><b>By subject</b><div id="qBySub"></div></div>
+ <div class="card"><b>Recent entries</b><div id="qList"></div></div>
+</section>
+
+<section id="p-j" class="hide">
+ <div class="grid" id="jCards"></div>
+ <div class="card"><b>New journal entry</b>
+  <div class="row"><input type="date" id="jDate">
+   <select id="jMood"><option value="5">😄 Great</option><option value="4" selected>🙂 Good</option><option value="3">😐 Okay</option><option value="2">😟 Low</option><option value="1">😣 Stressed</option></select>
+   <input id="jTitle" placeholder="Title" style="flex:1;min-width:160px"><input id="jTags" placeholder="tags, comma separated" style="min-width:180px"></div>
+  <textarea id="jText" rows="8" style="width:100%" placeholder="How did your study day go? What did you learn? What is blocking you?"></textarea>
+  <div class="row"><button class="btn" id="jBtn" onclick="saveJ()">Save entry</button><button class="btn sec" onclick="jPrompt()">🎲 Prompt me</button><button class="btn sec" onclick="jCancel()">Clear</button><span class="mut" id="jPr"></span></div></div>
+ <div class="g2">
+  <div class="card"><b>Mood · last 30 days</b><canvas id="cJ" height="190" style="width:100%"></canvas></div>
+  <div class="card"><b>💡 Journal insights</b><div id="jIns"></div></div>
+ </div>
+ <div class="card"><div class="row"><b>Entries</b><input id="jSearch" placeholder="Search title, text or #tag..." oninput="journal()" style="flex:1"></div><div id="jList"></div></div>
+</section>
+
+<section id="p-mk" class="hide">
+ <div class="row"><b>Series:</b><select id="mkFilter" onchange="mock()"></select></div>
+ <div class="grid" id="mkCards"></div>
+ <div class="card"><b>Log a mock test</b>
+  <div class="row"><input id="mkName" placeholder="Test name (e.g. Mock 12)" style="flex:1;min-width:170px"><input id="mkSeries" list="mkSeriesL" placeholder="Series / exam" style="min-width:150px"><datalist id="mkSeriesL"></datalist><input type="date" id="mkDate"></div>
+  <div class="row"><input type="number" id="mkTotal" placeholder="Total marks" style="width:120px"><input type="number" id="mkScore" placeholder="Marks scored" style="width:120px">
+   <input type="number" id="mkC" placeholder="Correct" style="width:90px"><input type="number" id="mkW" placeholder="Incorrect" style="width:90px"><input type="number" id="mkU" placeholder="Unattempted" style="width:110px"></div>
+  <div class="row"><input type="number" id="mkTime" placeholder="Time taken (min)" style="width:140px"><input type="number" id="mkDur" placeholder="Duration (min)" style="width:130px">
+   <input type="number" id="mkRank" placeholder="Rank" style="width:90px"><input type="number" id="mkPct" placeholder="Percentile" style="width:100px"></div>
+  <textarea id="mkNote" rows="3" style="width:100%" placeholder="Mistakes, weak topics, lessons learned..."></textarea>
+  <div class="row"><button class="btn" onclick="addMock()">Add mock test</button><span class="mut">Only name, total marks and marks scored are required. Fill correct / incorrect / unattempted for deeper analysis.</span></div></div>
+ <div class="card"><b>Target score</b><div class="row"><input type="number" id="mkTargetIn" style="width:100px"><span class="mut">%</span><button class="btn" onclick="setMkTarget()">Save</button></div></div>
+ <div class="card"><b>Score trend</b><canvas id="cMkScore" height="230" style="width:100%"></canvas></div>
+ <div class="g2">
+  <div class="card"><b>Accuracy vs attempt rate</b><canvas id="cMkAcc" height="210" style="width:100%"></canvas></div>
+  <div class="card"><b>Correct / wrong / skipped</b><canvas id="cMkStack" height="210" style="width:100%"></canvas></div>
+ </div>
+ <div class="card"><b>💡 Mock test insights</b><div id="mkIns"></div></div>
+ <div class="card"><b>All tests</b><div id="mkList"></div></div>
+</section>
+
+<section id="p-an" class="hide">
+ <div class="row"><b>Range:</b><select id="anRange" onchange="analytics()"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+ <div class="grid" id="anCards"></div>
+ <div class="card"><b>💡 Insights</b><div id="anInsights"></div></div>
+ <div class="card"><b>Study time per day</b><canvas id="cDaily" height="210" style="width:100%"></canvas></div>
+ <div class="g2">
+  <div class="card"><b>Total by weekday</b><canvas id="cWeek" height="190" style="width:100%"></canvas></div>
+  <div class="card"><b>Time of day</b> <span class="mut">(timer sessions only)</span><canvas id="cHour" height="190" style="width:100%"></canvas></div>
+ </div>
+ <div class="g2">
+  <div class="card"><b>Subject split</b><div class="row"><canvas id="cDonut" width="220" height="220" style="width:220px;height:220px"></canvas><div id="anLegend" style="flex:1;min-width:140px"></div></div></div>
+  <div class="card"><b>Cumulative study time</b><canvas id="cCum" height="220" style="width:100%"></canvas></div>
+ </div>
+ <div class="card"><b>Questions per day</b> <span class="mut">bars = solved, line = accuracy %</span><canvas id="cQ" height="210" style="width:100%"></canvas></div>
+</section>
+
+<section id="p-todo" class="hide">
+ <div class="card"><div class="row">
+  <input id="todoText" placeholder="New task..." style="flex:1;min-width:180px" onkeydown="if(event.key=='Enter')addTodo()">
+  <select id="todoSub"></select>
+  <select id="todoPri"><option value="1">🔴 High</option><option value="2" selected>🟡 Medium</option><option value="3">🟢 Low</option></select>
+  <input type="date" id="todoDue"><button class="btn" onclick="addTodo()">Add</button></div>
+  <div class="row"><select id="todoFilter" onchange="renderTodos()"><option value="open">Open</option><option value="all">All</option><option value="done">Done</option></select>
+  <button class="btn sec" onclick="clearDone()">Clear completed</button></div>
+  <div id="todoList"></div></div>
+</section>
+
+<section id="p-sub" class="hide">
+ <div class="card"><b>Subjects</b>
+  <div class="row"><input id="subName" placeholder="Subject name"><input type="color" id="subCol" value="#4cc9f0"><button class="btn" onclick="addSub()">Add</button></div>
+  <div id="subList"></div></div>
+ <div class="card"><b>Your name</b>
+  <div class="row"><input id="nameIn" placeholder="Your name" style="width:200px" onkeydown="if(event.key=='Enter')setName()"><button class="btn" onclick="setName()">Save</button></div></div>
+ <div class="card"><b>Daily goal (minutes)</b>
+  <div class="row"><input type="number" id="goalIn" style="width:120px"><button class="btn" onclick="setGoal()">Save</button></div></div>
+</section>
+
+<section id="p-notes" class="hide">
+ <div class="card"><b>Quick notes / journal</b>
+  <textarea id="notes" rows="16" style="width:100%;margin-top:8px" oninput="state.notes=this.value;save()"></textarea></div>
+</section>
+
+<section id="p-data" class="hide">
+ <div class="card"><b>Backup</b><p class="mut">Data is saved automatically to a file on your computer (data.json) and in your browser. Use these for extra backups.</p>
+ <div class="row"><button class="btn" onclick="exportData()">⬇ Export JSON</button>
+ <button class="btn sec" onclick="exportCSV()">⬇ Sessions CSV</button>
+ <button class="btn sec" onclick="exportQ()">⬇ Questions CSV</button>
+ <button class="btn sec" onclick="exportMk()">⬇ Mock tests CSV</button>
+ <label class="btn sec">⬆ Import JSON<input type="file" id="imp" accept=".json" class="hide" onchange="importData(this)"></label></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let state={subjects:[{id:'s1',name:'General',color:'#4cc9f0'}],sessions:[],todos:[],goal:120,notes:'',questions:[],qGoal:30,journal:[],mocks:[],mkTarget:70};
+let hasServer=false,saveT;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dkey=d=>{d=new Date(d);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=m=>m>=60?Math.floor(m/60)+'h '+Math.round(m%60)+'m':Math.round(m)+'m';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const subOf=id=>state.subjects.find(s=>s.id==id)||{name:'(deleted)',color:'#999'};
+
+async function load(){
+ let ls=localStorage.getItem('studyData');
+ try{const r=await fetch('/api/data');if(r.ok){const d=await r.json();hasServer=true;
+   if(d&&d.subjects)state=d;else if(ls)state=JSON.parse(ls);}}catch(e){if(ls)state=JSON.parse(ls)}
+ $('st').textContent=hasServer?'💾 saved to file':'💾 browser storage only';
+ init();
+}
+function save(){localStorage.setItem('studyData',JSON.stringify(state));clearTimeout(saveT);
+ saveT=setTimeout(()=>{if(hasServer)fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)})},300)}
+
+const pages=[['dash','Dashboard'],['timer','Timer'],['q','Questions'],['mk','Mock Tests'],['an','Analytics'],['todo','To-Do'],['sub','Subjects'],['j','Journal'],['notes','Notes'],['data','Backup']];
+function show(p){pages.forEach(x=>$('p-'+x[0]).classList.toggle('hide',x[0]!=p));
+ [...$('nav').children].forEach((b,i)=>b.classList.toggle('off',pages[i][0]!=p));render()}
+function init(){
+ state.questions=state.questions||[];state.qGoal=state.qGoal||30;state.journal=state.journal||[];state.mocks=state.mocks||[];state.mkTarget=state.mkTarget||70;
+ if(!state.nameAsked){const nm=prompt('Welcome! What should I call you?');state.name=(nm||'').trim();state.nameAsked=true;save()}
+ $('nameIn').value=state.name||'';
+ $('jDate').value=dkey(new Date());$('mkDate').value=dkey(new Date());$('mkTargetIn').value=state.mkTarget;
+ $('qDate').value=dkey(new Date());$('qGoalIn').value=state.qGoal;
+ $('nav').innerHTML=pages.map(p=>`<button class="off" onclick="show('${p[0]}')">${p[1]}</button>`).join('');
+ if(localStorage.getItem('light')=='1')document.body.classList.add('light');
+ $('mDate').value=dkey(new Date());$('goalIn').value=state.goal;$('notes').value=state.notes||'';
+ show('dash');tick();setInterval(tick,500)}
+function toggleDark(){document.body.classList.toggle('light');localStorage.setItem('light',document.body.classList.contains('light')?'1':'0');render()}
+
+function fillSubs(){const o=state.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ ['tSub','mSub','todoSub','qSub'].forEach(i=>{const v=$(i).value;$(i).innerHTML=o;if(v)$(i).value=v})}
+function minsOn(k){return state.sessions.filter(s=>s.date==k).reduce((a,s)=>a+s.min,0)}
+function render(){fillSubs();dash();questions();analytics();hero();journal();mock();sessions();renderTodos();subs()}
+
+function dash(){
+ const now=new Date(),tk=dkey(now);const t=minsOn(tk);
+ let w=0;for(let i=0;i<7;i++){w+=minsOn(dkey(new Date(now-i*864e5)))}
+ let st=0,i=t>0?0:1;while(minsOn(dkey(new Date(now-i*864e5)))>0){st++;i++}
+ const all=state.sessions.reduce((a,s)=>a+s.min,0);
+ $('sToday').textContent=fmt(t);$('sWeek').textContent=fmt(w);$('sStreak').textContent=st+' day'+(st==1?'':'s');$('sAll').textContent=fmt(all);
+ const pc=Math.min(100,t/state.goal*100);$('goalBar').style.width=pc+'%';$('goalTxt').textContent=`Goal: ${fmt(state.goal)} (${Math.round(pc)}%)`;
+ // chart
+ const c=$('chart');c.width=c.clientWidth;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+ const days=[...Array(7)].map((_,j)=>new Date(now-(6-j)*864e5));const vals=days.map(d=>minsOn(dkey(d)));
+ const mx=Math.max(60,...vals),bw=c.width/7;const cs=getComputedStyle(document.body);
+ days.forEach((d,j)=>{const h=vals[j]/mx*(c.height-40);g.fillStyle='#4cc9f0';g.fillRect(j*bw+bw*.2,c.height-25-h,bw*.6,h);
+  g.fillStyle=cs.getPropertyValue('--mut');g.font='12px sans-serif';g.textAlign='center';
+  g.fillText(d.toLocaleDateString(undefined,{weekday:'short'}),j*bw+bw/2,c.height-8);
+  if(vals[j])g.fillText(fmt(vals[j]),j*bw+bw/2,c.height-30-h)});
+ // heatmap
+ let hh='';const start=new Date(now);start.setDate(start.getDate()-(16*7-1)-((start.getDay()+6)%7)+((now.getDay()+6)%7)*0);
+ const first=new Date(now-111*864e5);const pad=(first.getDay()+6)%7;for(let p=0;p<pad;p++)hh+='<div style="background:transparent"></div>';
+ for(let j=0;j<112;j++){const d=new Date(first.getTime()+j*864e5),m=minsOn(dkey(d));
+  const a=m==0?0:Math.min(1,.25+m/state.goal*.75);
+  hh+=`<div title="${dkey(d)}: ${fmt(m)}" style="${m?`background:rgba(76,201,240,${a})`:''}"></div>`}
+ $('heat').innerHTML=hh;
+ // by subject
+ const tot={};state.sessions.forEach(s=>tot[s.subject]=(tot[s.subject]||0)+s.min);
+ const m2=Math.max(1,...Object.values(tot));
+ $('bySub').innerHTML=Object.keys(tot).map(k=>{const s=subOf(k);return `<div class="row"><span style="width:130px">${esc(s.name)}</span><div class="bar" style="flex:1"><i style="width:${tot[k]/m2*100}%;background:${s.color}"></i></div><span class="mut">${fmt(tot[k])}</span></div>`}).join('')||'<p class="mut">No sessions yet.</p>';
+ const open=state.todos.filter(x=>!x.done).sort((a,b)=>a.pri-b.pri).slice(0,5);
+ $('dashTodo').innerHTML=open.map(x=>`<div class="item"><input type="checkbox" onchange="toggleTodo('${x.id}')"><span class="t">${esc(x.text)}</span></div>`).join('')||'<p class="mut">Nothing pending 🎉</p>';
+}
+
+// timer
+let T=JSON.parse(localStorage.getItem('timer')||'null');
+if(T&&T.target===undefined){T.cd=T.mode>0;T.target=(T.mode||0)*60;T.brk=false}// {acc,since,sub,mode}
+const saveT_=()=>localStorage.setItem('timer',JSON.stringify(T));
+function elapsed(){if(!T)return 0;return T.acc+(T.since?(Date.now()-T.since)/1000:0)}
+function cfg(){const m=$('tMode').value;
+ if(m=='0')return{cd:false,brk:false,target:0};
+ if(m=='c')return{cd:true,brk:false,target:(+$('tCustom').value||30)*60};
+ if(m[0]=='b')return{cd:true,brk:true,target:+m.slice(1)*60};
+ return{cd:true,brk:false,target:+m*60}}
+function timerStart(){if(!T){const c=cfg();T={acc:0,since:null,sub:$('tSub').value,cd:c.cd,target:c.target,brk:c.brk,goalHit:minsOn(dkey(new Date()))>=state.goal}}
+ if(!T.since)T.since=Date.now();saveT_();tick()}
+function timerPause(){if(T&&T.since){T.acc+=(Date.now()-T.since)/1000;T.since=null;saveT_()}}
+function timerStop(){if(!T)return;timerPause();const m=T.acc/60;
+ if(!T.brk&&m>=0.5){state.sessions.push({id:uid(),subject:T.sub,date:dkey(new Date()),min:Math.round(m*10)/10,note:$('tNote').value,ts:Date.now(),src:'timer'});save()}
+ T=null;localStorage.removeItem('timer');$('tNote').value='';tick();render()}
+function timerDone(){beep();
+ if(T.brk){T=null;localStorage.removeItem('timer');alert('☕ Break over! Back to studying.');tick();return}
+ T.acc=T.target;T.since=null;timerStop();
+ if(confirm('✅ Focus session saved! Start a 5-minute break?')){$('tMode').value='b5';timerStart()}}
+function tick(){greet();const e=elapsed(),c=T||cfg(),today=minsOn(dkey(new Date()));let shown,frac=0,lbl;
+ const dmin=today+(T&&!T.brk?e/60:0),dfrac=state.goal?dmin/state.goal:0;
+ if(c.cd){const left=c.target-e;if(T&&left<=0&&T.since){timerDone();return}
+  shown=T?left:c.target;frac=T&&c.target?e/c.target:0;lbl=c.brk?'☕ Break':'🎯 Focus'}
+ else{shown=e;frac=dfrac;lbl='Daily goal '+fmt(dmin)+' / '+fmt(state.goal);
+  if(T&&!T.goalHit&&dfrac>=1){T.goalHit=true;saveT_();beep()}}
+ shown=Math.max(0,c.cd&&T?Math.ceil(shown):Math.floor(shown));
+ const h=Math.floor(shown/3600),m=Math.floor(shown%3600/60),s=shown%60;
+ $('tDisp').textContent=[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
+ $('tLbl').textContent=lbl+(T&&!T.since?' (paused)':'');
+ $('tPct').textContent=Math.round(frac*100)+'%';
+ const r=$('rfg');r.style.strokeDashoffset=615.75*(1-Math.min(1,frac));
+ r.style.stroke=frac>=1?'#34d399':(c.brk?'#fbbf24':'#4cc9f0');
+ const r2=$('rin2');r2.style.opacity=c.cd&&!c.brk?1:0;r2.style.strokeDashoffset=527.8*(1-Math.min(1,dfrac));r2.style.stroke=dfrac>=1?'#34d399':'#f472b6';
+ $('tToday').textContent='Today: '+fmt(dmin)+' / '+fmt(state.goal)+(c.cd&&!c.brk?'  (inner pink ring = daily goal)':'');
+ document.title=T&&T.since?$('tDisp').textContent+' • Study':'My Study Tracker'}
+function beep(){try{const a=new AudioContext(),o=a.createOscillator();o.connect(a.destination);o.start();setTimeout(()=>o.stop(),600)}catch(e){}}
+function addManual(){const m=+$('mMin').value;if(!m||m<=0)return;
+ state.sessions.push({id:uid(),subject:$('mSub').value,date:$('mDate').value||dkey(new Date()),min:m,note:$('mNote').value,ts:Date.now()});
+ $('mMin').value='';$('mNote').value='';save();render()}
+function sessions(){$('sessList').innerHTML=[...state.sessions].sort((a,b)=>b.ts-a.ts).slice(0,30).map(s=>{const u=subOf(s.subject);
+ return `<div class="item"><span class="tag" style="background:${u.color}">${esc(u.name)}</span><span class="t">${fmt(s.min)} — ${esc(s.note||'')} <span class="mut">${s.date}</span></span><button class="btn sec" onclick="delSess('${s.id}')">✕</button></div>`}).join('')||'<p class="mut">No sessions yet.</p>'}
+function delSess(id){state.sessions=state.sessions.filter(s=>s.id!=id);save();render()}
+
+// todos
+function addTodo(){const t=$('todoText').value.trim();if(!t)return;
+ state.todos.push({id:uid(),text:t,done:false,pri:+$('todoPri').value,due:$('todoDue').value,subject:$('todoSub').value});
+ $('todoText').value='';$('todoDue').value='';save();render()}
+function toggleTodo(id){const t=state.todos.find(x=>x.id==id);t.done=!t.done;save();render()}
+function delTodo(id){state.todos=state.todos.filter(x=>x.id!=id);save();render()}
+function clearDone(){state.todos=state.todos.filter(x=>!x.done);save();render()}
+function renderTodos(){const f=$('todoFilter').value,today=dkey(new Date());
+ let l=state.todos.filter(x=>f=='all'||(f=='open'?!x.done:x.done));
+ l.sort((a,b)=>a.done-b.done||a.pri-b.pri||(a.due||'9').localeCompare(b.due||'9'));
+ $('todoList').innerHTML=l.map(x=>{const u=subOf(x.subject),od=x.due&&x.due<today&&!x.done;
+ return `<div class="item ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleTodo('${x.id}')">
+ <span>${['','🔴','🟡','🟢'][x.pri]}</span><span class="t">${esc(x.text)}</span><span class="tag" style="background:${u.color}">${esc(u.name)}</span>
+ ${x.due?`<span class="mut" style="${od?'color:#e5484d':''}">${x.due}${od?' (overdue)':''}</span>`:''}
+ <button class="btn sec" onclick="delTodo('${x.id}')">✕</button></div>`}).join('')||'<p class="mut">No tasks.</p>'}
+
+// subjects
+function addSub(){const n=$('subName').value.trim();if(!n)return;state.subjects.push({id:uid(),name:n,color:$('subCol').value});$('subName').value='';save();render()}
+function delSub(id){if(state.subjects.length<2||!confirm('Delete subject? Old sessions stay but show as deleted.'))return;state.subjects=state.subjects.filter(s=>s.id!=id);save();render()}
+function subs(){$('subList').innerHTML=state.subjects.map(s=>`<div class="item"><span class="tag" style="background:${s.color}">&nbsp;</span><span class="t">${esc(s.name)}</span><button class="btn sec" onclick="delSub('${s.id}')">✕</button></div>`).join('')}
+function qOn(k){return state.questions.filter(q=>q.date==k).reduce((a,q)=>a+q.count,0)}
+function addQ(){const n=+$('qCount').value;if(!n||n<=0)return;const c=$('qCorrect').value;
+ state.questions.push({id:uid(),subject:$('qSub').value,date:$('qDate').value||dkey(new Date()),topic:$('qTopic').value,count:n,correct:c===''?null:Math.min(n,+c),note:$('qNote').value,ts:Date.now()});
+ $('qCount').value='';$('qCorrect').value='';$('qNote').value='';save();render()}
+function delQ(id){state.questions=state.questions.filter(q=>q.id!=id);save();render()}
+function setQGoal(){state.qGoal=+$('qGoalIn').value||30;save();render()}
+function accOf(l){const r=l.filter(q=>q.correct!=null);const s=r.reduce((a,q)=>a+q.count,0);return s?Math.round(r.reduce((a,q)=>a+q.correct,0)/s*100)+'%':'-'}
+function questions(){const now=new Date(),t=qOn(dkey(now));let w=0;for(let i=0;i<7;i++)w+=qOn(dkey(new Date(now-i*864e5)));
+ const all=state.questions.reduce((a,q)=>a+q.count,0),pc=Math.min(100,t/state.qGoal*100);
+ $('sQ').textContent=t;$('qBar').style.width=pc+'%';$('qTxt').textContent='Goal: '+state.qGoal+' ('+Math.round(pc)+'%)';
+ $('qToday').textContent=t;$('qWeek').textContent=w;$('qAll').textContent=all;$('qAcc').textContent=accOf(state.questions);
+ const by={};state.questions.forEach(q=>(by[q.subject]=by[q.subject]||[]).push(q));
+ $('qBySub').innerHTML=Object.keys(by).map(k=>{const s=subOf(k);return `<div class="item"><span class="tag" style="background:${s.color}">${esc(s.name)}</span><span class="t">${by[k].reduce((a,q)=>a+q.count,0)} solved</span><span class="mut">accuracy ${accOf(by[k])}</span></div>`}).join('')||'<p class="mut">No questions logged yet.</p>';
+ $('qList').innerHTML=[...state.questions].sort((a,b)=>b.ts-a.ts).slice(0,40).map(q=>{const u=subOf(q.subject);
+ return `<div class="item"><span class="tag" style="background:${u.color}">${esc(u.name)}</span><span class="t">${q.count} solved${q.correct!=null?' ('+q.correct+' correct)':''} ${esc(q.topic||'')} ${q.note?'— '+esc(q.note):''} <span class="mut">${q.date}</span></span><button class="btn sec" onclick="delQ('${q.id}')">✕</button></div>`}).join('')||'<p class="mut">Nothing yet.</p>'}
+function exportQ(){dl('questions.csv','date,subject,topic,solved,correct,note\n'+state.questions.map(q=>[q.date,subOf(q.subject).name,'"'+(q.topic||'').replace(/"/g,'""')+'"',q.count,q.correct==null?'':q.correct,'"'+(q.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv')}
+
+const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const axm=m=>m>=60?(m/60).toFixed(m%60?1:0)+'h':Math.round(m)+'m';
+function barChart(id,labels,vals,o={}){const c=$(id);if(!c||!c.clientWidth)return null;c.width=c.clientWidth;
+ const g=c.getContext('2d'),W=c.width,H=c.height,cs=getComputedStyle(document.body),mut=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+ g.clearRect(0,0,W,H);const L=40,B=22,T0=14,mx=Math.max(o.min||1,...vals),n=vals.length,bw=(W-L-6)/n,f=o.fmt||Math.round;
+ g.font='11px sans-serif';g.lineWidth=1;g.strokeStyle=bd;g.fillStyle=mut;g.textAlign='right';
+ for(let i=0;i<=4;i++){const y=T0+(H-B-T0)*(1-i/4);g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillText(f(mx*i/4),L-4,y+4)}
+ g.textAlign='center';const step=Math.max(1,Math.ceil(n/Math.floor((W-L)/46)));
+ vals.forEach((v,i)=>{const h=v/mx*(H-B-T0);g.fillStyle=(o.colors&&o.colors[i])||o.color||'#4cc9f0';g.fillRect(L+i*bw+bw*.15,H-B-h,bw*.7,h);
+  if(i%step==0){g.fillStyle=mut;g.fillText(labels[i],L+i*bw+bw/2,H-6)}});
+ return{g,L,B,T0,bw,W,H}}
+function lineChart(id,labels,vals,color){const c=$(id);if(!c||!c.clientWidth)return;c.width=c.clientWidth;
+ const g=c.getContext('2d'),W=c.width,H=c.height,cs=getComputedStyle(document.body),mut=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+ g.clearRect(0,0,W,H);const L=40,B=22,T0=14,mx=Math.max(1,...vals),n=vals.length,dx=n>1?(W-L-10)/(n-1):0;
+ g.font='11px sans-serif';g.strokeStyle=bd;g.fillStyle=mut;g.textAlign='right';
+ for(let i=0;i<=4;i++){const y=T0+(H-B-T0)*(1-i/4);g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillText(axm(mx*i/4),L-4,y+4)}
+ const P=vals.map((v,i)=>[L+i*dx,H-B-v/mx*(H-B-T0)]);
+ g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.lineTo(P[n-1][0],H-B);g.lineTo(P[0][0],H-B);g.closePath();g.globalAlpha=.15;g.fillStyle=color;g.fill();g.globalAlpha=1;
+ g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=color;g.lineWidth=2.5;g.stroke();
+ g.fillStyle=mut;g.textAlign='center';const step=Math.max(1,Math.ceil(n/Math.floor((W-L)/46)));
+ labels.forEach((l,i)=>{if(i%step==0)g.fillText(l,L+i*dx,H-6)})}
+function donut(id,items){const c=$(id),g=c.getContext('2d'),cs=getComputedStyle(document.body);g.clearRect(0,0,220,220);
+ const tot=items.reduce((a,x)=>a+x.v,0);if(!tot){g.fillStyle=cs.getPropertyValue('--mut');g.textAlign='center';g.fillText('No data',110,112);return}
+ let a=-Math.PI/2;g.lineWidth=34;items.forEach(x=>{const d=x.v/tot*Math.PI*2;g.beginPath();g.arc(110,110,82,a,a+d);g.strokeStyle=x.color;g.stroke();a+=d});
+ g.fillStyle=cs.getPropertyValue('--tx');g.font='bold 20px sans-serif';g.textAlign='center';g.fillText(fmt(tot),110,117)}
+function longestStreak(){const d=[...new Set(state.sessions.map(s=>s.date))].sort();let b=0,r=0;
+ d.forEach((x,i)=>{r=i&&(new Date(x)-new Date(d[i-1]))/864e5==1?r+1:1;b=Math.max(b,r)});return b}
+function curStreak(){const now=new Date();let st=0,i=minsOn(dkey(now))>0?0:1;while(minsOn(dkey(new Date(now-i*864e5)))>0){st++;i++}return st}
+function hr12(h){return (h%12||12)+(h<12?' AM':' PM')}
+function analytics(){if($('p-an').classList.contains('hide'))return;
+ const R=+$('anRange').value,now=new Date();
+ const days=[...Array(R)].map((_,j)=>dkey(new Date(now-(R-1-j)*864e5)));const set=new Set(days);
+ const lab=days.map(d=>d.slice(5));const dm=days.map(minsOn),dq=days.map(qOn);
+ const total=dm.reduce((a,b)=>a+b,0),active=dm.filter(x=>x>0).length;
+ let prev=0;for(let i=R;i<2*R;i++)prev+=minsOn(dkey(new Date(now-i*864e5)));
+ const inR=state.sessions.filter(s=>set.has(s.date)),qR=state.questions.filter(q=>set.has(q.date));
+ const bestI=dm.indexOf(Math.max(...dm)),nS=inR.length,longest=Math.max(0,...inR.map(s=>s.min));
+ const qTot=qR.reduce((a,q)=>a+q.count,0);
+ const cards=[['Total study time',fmt(total),prev?((total>=prev?'▲ ':'▼ ')+Math.abs(Math.round((total-prev)/prev*100))+'% vs previous '+R+' days'):'no previous data'],
+  ['Daily average',fmt(total/R),'goal '+fmt(state.goal)],
+  ['Active days',active+' / '+R,Math.round(active/R*100)+'% consistency'],
+  ['Best day',dm[bestI]?fmt(dm[bestI]):'-',dm[bestI]?days[bestI]:''],
+  ['Sessions',nS,nS?'avg '+fmt(total/nS)+' · longest '+fmt(longest):''],
+  ['Streak',curStreak()+' days','longest ever '+longestStreak()],
+  ['Questions solved',qTot,'avg '+(qTot/R).toFixed(1)+'/day'],
+  ['Accuracy',accOf(qR),'in this range']];
+ $('anCards').innerHTML=cards.map(c=>`<div class="card"><div class="mut">${c[0]}</div><div class="big" style="font-size:22px">${c[1]}</div><div class="mut">${c[2]}</div></div>`).join('');
+ const wd=Array(7).fill(0);inR.forEach(s=>wd[(new Date(s.date+'T00:00:00').getDay()+6)%7]+=s.min);
+ const hrs=Array(24).fill(0);
+ inR.filter(s=>s.src=='timer').forEach(s=>{let t=s.ts-s.min*60000,rem=s.min*60000;
+  while(rem>1){const d=new Date(t),nx=(60-d.getMinutes())*60000-d.getSeconds()*1000-d.getMilliseconds(),take=Math.min(rem,nx>0?nx:3600000);hrs[d.getHours()]+=take/60000;t+=take;rem-=take}});
+ const bySub={};inR.forEach(s=>bySub[s.subject]=(bySub[s.subject]||0)+s.min);
+ const items=Object.keys(bySub).map(k=>({v:bySub[k],color:subOf(k).color,name:subOf(k).name})).sort((a,b)=>b.v-a.v);
+ barChart('cDaily',lab,dm,{fmt:axm,min:Math.min(state.goal,60)});
+ barChart('cWeek',DAYN,wd,{fmt:axm,color:'#a78bfa',min:30});
+ barChart('cHour',[...Array(24)].map((_,i)=>i%3==0?hr12(i).replace(' ',''):''),hrs,{fmt:axm,color:'#34d399',min:30});
+ donut('cDonut',items);
+ $('anLegend').innerHTML=items.map(x=>`<div class="item"><span class="tag" style="background:${x.color}">&nbsp;</span><span class="t">${esc(x.name)}</span><span class="mut">${fmt(x.v)} · ${Math.round(x.v/total*100)}%</span></div>`).join('')||'<p class="mut">No sessions in this range.</p>';
+ let run=0;lineChart('cCum',lab,dm.map(v=>run+=v),'#4cc9f0');
+ const accs=days.map(d=>{const l=state.questions.filter(q=>q.date==d);return l.some(q=>q.correct!=null)?parseInt(accOf(l)):null});
+ const qc=barChart('cQ',lab,dq,{color:'#fbbf24',min:5});
+ if(qc){const{g,L,B,T0,bw,H}=qc;g.strokeStyle='#e5484d';g.fillStyle='#e5484d';g.lineWidth=2;g.beginPath();let st=false;
+  accs.forEach((a,i)=>{if(a==null)return;const x=L+i*bw+bw/2,y=T0+(H-B-T0)*(1-a/100);st?g.lineTo(x,y):g.moveTo(x,y);st=true});g.stroke();
+  accs.forEach((a,i)=>{if(a==null)return;const x=L+i*bw+bw/2,y=T0+(H-B-T0)*(1-a/100);g.beginPath();g.arc(x,y,3,0,7);g.fill()})}
+ const ins=[];
+ if(prev&&total)ins.push(total>=prev?`📈 You studied ${Math.round((total-prev)/prev*100)}% more than the previous ${R} days.`:`📉 You studied ${Math.round((prev-total)/prev*100)}% less than the previous ${R} days.`);
+ if(Math.max(...wd)>0)ins.push(`📅 Your strongest weekday is ${DAYN[wd.indexOf(Math.max(...wd))]}, and your weakest is ${DAYN[wd.indexOf(Math.min(...wd))]}.`);
+ if(Math.max(...hrs)>0){const p=hrs.indexOf(Math.max(...hrs));ins.push(`⏰ You focus best around ${hr12(p)} – ${hr12((p+1)%24)}.`)}
+ const hit=dm.filter(x=>x>=state.goal).length;ins.push(`🎯 You hit your daily goal on ${hit} of ${R} days (${Math.round(hit/R*100)}%).`);
+ if(items.length)ins.push(`📚 Most studied: ${esc(items[0].name)} (${Math.round(items[0].v/total*100)}% of your time).`);
+ const miss=state.subjects.filter(s=>!bySub[s.id]);if(miss.length&&total)ins.push(`⚠️ No study time on ${miss.map(s=>esc(s.name)).join(', ')} in this range.`);
+ const sa=state.subjects.map(s=>{const l=qR.filter(q=>q.subject==s.id&&q.correct!=null);const n=l.reduce((a,q)=>a+q.count,0);return{n:s.name,n_q:n,a:n?parseInt(accOf(l)):null}}).filter(x=>x.n_q>=10);
+ if(sa.length>1){sa.sort((a,b)=>a.a-b.a);ins.push(`🧪 Lowest accuracy: ${esc(sa[0].n)} (${sa[0].a}%). Best: ${esc(sa[sa.length-1].n)} (${sa[sa.length-1].a}%).`)}
+ if(total)ins.push(`🔮 At this pace you'll study about ${fmt(total/R*30)} over the next 30 days.`);
+ $('anInsights').innerHTML=ins.map(x=>`<div class="ins">${x}</div>`).join('')||'<p class="mut">Log some sessions to see insights.</p>'}
+const RANKS=['Recruit', 'Cadet', 'Ensign', 'Spacer', 'Scout', 'Rookie Pilot', 'Pilot', 'Navigator', 'Engineer', 'Technician', 'Lieutenant', 'Specialist', 'Operator', 'Analyst', 'Tactician', 'Strategist', 'Sentinel', 'Ranger', 'Vanguard', 'Commander', 'Senior Commander', 'Captain', 'Wing Captain', 'Star Captain', 'Commodore', 'Warden', 'Guardian', 'Pathfinder', 'Voyager', 'Explorer', 'Starfarer', 'Cosmonaut', 'Astronaut', 'Orbiter', 'Nebula Knight', 'Solar Knight', 'Void Walker', 'Quantum Mage', 'Cyber Sage', 'Astral Sage', 'Rear Admiral', 'Vice Admiral', 'Admiral', 'Fleet Admiral', 'Grand Admiral', 'Archon', 'Ascendant', 'Celestial', 'Titan', 'Legend'];
+function lvInfo(xp){let lv=1,need=500,rem=xp;while(lv<50&&rem>=need){rem-=need;lv++;need=500+50*(lv-1)}return{lv,rem,need:lv>=50?0:need}}
+function greet(){const hr=new Date().getHours();
+ $('hGreet').textContent=(hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(state.name?', '+state.name:'')}
+function hero(){const now=new Date();greet();
+ $('hDate').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+ const t=minsOn(dkey(now)),q=qOn(dkey(now));
+ $('rgSc').style.strokeDashoffset=263.9*(1-Math.min(1,t/state.goal));$('rgSt').textContent=fmt(t);
+ $('rgQc').style.strokeDashoffset=263.9*(1-Math.min(1,q/(state.qGoal||30)));$('rgQt').textContent=q;
+ const xp=Math.round(state.sessions.reduce((a,s)=>a+s.min,0)+state.questions.reduce((a,x)=>a+x.count*2,0)+state.todos.filter(x=>x.done).length*10+state.journal.length*5+state.mocks.length*25);
+ const L=lvInfo(xp);$('hRank').textContent='LVL '+L.lv+' / 50 · '+RANKS[L.lv-1];
+ $('xpBar').style.width=(L.need?L.rem/L.need*100:100)+'%';
+ $('xpTxt').textContent=(L.need?L.rem+' / '+L.need+' XP to LVL '+(L.lv+1):'MAX LEVEL reached')+' · '+xp+' XP total · 1 min = 1 XP, question = 2, task = 10, journal = 5, mock = 25'}
+
+const PROMPTS=['What did I learn today that I did not know yesterday?','Which topic scared me the most today, and why?','What is one thing I will do differently tomorrow?','What distracted me today, and how can I reduce it?','What am I proud of this week?',"Explain today's hardest concept in my own words.",'What does my ideal study day look like?','Which mistakes did I repeat recently?'];
+const MOODE=['','😣','😟','😐','🙂','😄'],MOODC=['','#fb7185','#fb923c','#fbbf24','#86efac','#4cc9f0'];
+let jEdit=null;
+function jPrompt(){$('jPr').textContent='💭 '+PROMPTS[Math.floor(Math.random()*PROMPTS.length)]}
+function jCancel(){jEdit=null;$('jTitle').value='';$('jText').value='';$('jTags').value='';$('jMood').value='4';$('jDate').value=dkey(new Date());$('jBtn').textContent='Save entry'}
+function saveJ(){const text=$('jText').value.trim(),title=$('jTitle').value.trim();if(!text&&!title)return;
+ const e={id:jEdit||uid(),date:$('jDate').value||dkey(new Date()),mood:+$('jMood').value,title:title,text:text,tags:$('jTags').value.split(',').map(x=>x.trim().toLowerCase().replace(/^#/,'')).filter(Boolean),ts:Date.now()};
+ if(jEdit){const i=state.journal.findIndex(x=>x.id==jEdit);if(i>=0)state.journal[i]=e;else state.journal.push(e)}else state.journal.push(e);
+ save();jCancel();render()}
+function editJ(id){const e=state.journal.find(x=>x.id==id);if(!e)return;jEdit=id;
+ $('jDate').value=e.date;$('jMood').value=e.mood;$('jTitle').value=e.title;$('jText').value=e.text;$('jTags').value=e.tags.join(', ');$('jBtn').textContent='Update entry';
+ if(typeof window!=='undefined')window.scrollTo(0,0)}
+function delJ(id){if(!confirm('Delete this entry?'))return;state.journal=state.journal.filter(x=>x.id!=id);save();render()}
+function journal(){const J=state.journal,now=new Date();
+ const dset=new Set(J.map(e=>e.date));let st=0,i=dset.has(dkey(now))?0:1;while(dset.has(dkey(new Date(now-i*864e5)))){st++;i++}
+ const wc=e=>e.text.trim()?e.text.trim().split(/\s+/).length:0,words=J.reduce((a,e)=>a+wc(e),0);
+ const mood=d=>{const l=J.filter(e=>e.date==d);return l.length?l.reduce((a,e)=>a+e.mood,0)/l.length:0};
+ const last30=[...Array(30)].map((_,j)=>dkey(new Date(now-(29-j)*864e5))),mv=last30.map(mood),mm=mv.filter(x=>x>0);
+ const avgM=mm.length?mm.reduce((a,b)=>a+b,0)/mm.length:0;
+ const cards=[['Entries',J.length,words+' words written'],['Journal streak',st+' days',dset.has(dkey(now))?'written today ✔':'write today to keep it'],
+  ['Avg mood (30d)',avgM?MOODE[Math.round(avgM)]+' '+avgM.toFixed(1)+' / 5':'-',mm.length+' days logged'],['This week',J.filter(e=>(now-new Date(e.date+'T00:00:00'))/864e5<7).length,'entries']];
+ $('jCards').innerHTML=cards.map(c=>`<div class="card"><div class="mut">${c[0]}</div><div class="big" style="font-size:22px">${c[1]}</div><div class="mut">${c[2]}</div></div>`).join('');
+ barChart('cJ',last30.map(d=>d.slice(5)),mv,{min:5,fmt:x=>(+x.toFixed(1))+'',colors:mv.map(v=>MOODC[Math.round(v)]||'#334')});
+ const ins=[];const days60=[...Array(60)].map((_,j)=>dkey(new Date(now-j*864e5))).filter(d=>mood(d)>0);
+ const hi=days60.filter(d=>minsOn(d)>=state.goal).map(mood),lo=days60.filter(d=>minsOn(d)<state.goal).map(mood),av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ if(hi.length&&lo.length)ins.push(`🧠 On days you hit your study goal your mood averages ${av(hi).toFixed(1)}/5, versus ${av(lo.map(x=>x)).toFixed(1)}/5 on other days.`);
+ const tg={};J.forEach(e=>e.tags.forEach(t=>tg[t]=(tg[t]||0)+1));const top=Object.keys(tg).sort((a,b)=>tg[b]-tg[a]).slice(0,5);
+ if(top.length)ins.push('🏷️ Top tags: '+top.map(t=>'#'+esc(t)+' ('+tg[t]+')').join(', '));
+ if(mm.length>=6){const a=mv.slice(0,15).filter(x=>x>0),b=mv.slice(15).filter(x=>x>0);if(a.length&&b.length)ins.push(av(b)>=av(a)?'📈 Your mood is trending up compared with the earlier half of the month.':'📉 Your mood dipped over the last two weeks. Consider rest or lighter days.')}
+ if(J.length)ins.push(`✍️ You average ${Math.round(words/J.length)} words per entry.`);
+ $('jIns').innerHTML=ins.map(x=>`<div class="ins">${x}</div>`).join('')||'<p class="mut">Write a few entries to unlock insights.</p>';
+ const q=$('jSearch').value.toLowerCase().replace(/^#/,'');
+ const l=[...J].filter(e=>!q||(e.title+' '+e.text+' '+e.tags.join(' ')).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
+ $('jList').innerHTML=l.map(e=>`<div class="item" style="align-items:flex-start"><details class="t"><summary><span style="font-size:18px">${MOODE[e.mood]}</span> <b>${esc(e.title||'Untitled')}</b> <span class="mut">${e.date}</span> ${e.tags.map(t=>'<span class="chip">#'+esc(t)+'</span>').join('')}</summary><div class="jtext">${esc(e.text)}</div></details><button class="btn sec" onclick="editJ('${e.id}')">✎</button><button class="btn sec" onclick="delJ('${e.id}')">✕</button></div>`).join('')||'<p class="mut">No entries yet.</p>'}
+
+const nz=v=>(v===''||v==null||isNaN(+v))?null:+v;
+function setMkTarget(){state.mkTarget=+$('mkTargetIn').value||70;save();render()}
+function addMock(){const name=$('mkName').value.trim(),tot=nz($('mkTotal').value),sc=nz($('mkScore').value);
+ if(!name||tot==null||sc==null||tot<=0){alert('Enter the test name, total marks and marks scored.');return}
+ state.mocks.push({id:uid(),name:name,series:$('mkSeries').value.trim()||'General',date:$('mkDate').value||dkey(new Date()),total:tot,score:sc,c:nz($('mkC').value),w:nz($('mkW').value),u:nz($('mkU').value),time:nz($('mkTime').value),dur:nz($('mkDur').value),rank:nz($('mkRank').value),pct:nz($('mkPct').value),note:$('mkNote').value,ts:Date.now()});
+ ['mkName','mkScore','mkC','mkW','mkU','mkTime','mkRank','mkPct','mkNote'].forEach(i=>$(i).value='');save();render()}
+function delMock(id){if(!confirm('Delete this test?'))return;state.mocks=state.mocks.filter(x=>x.id!=id);save();render()}
+function mkM(m){const cw=m.c!=null&&m.w!=null;return{sp:m.score/m.total*100,acc:cw&&m.c+m.w>0?m.c/(m.c+m.w)*100:null,att:cw&&m.u!=null&&m.c+m.w+m.u>0?(m.c+m.w)/(m.c+m.w+m.u)*100:null,tu:m.time!=null&&m.dur?m.time/m.dur*100:null}}
+function multiLine(id,labels,series){const c=$(id);if(!c||!c.clientWidth)return;c.width=c.clientWidth;
+ const g=c.getContext('2d'),W=c.width,H=c.height,cs=getComputedStyle(document.body),mut=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+ g.clearRect(0,0,W,H);const L=40,B=22,T0=26,n=labels.length,dx=n>1?(W-L-14)/(n-1):0,X=i=>n>1?L+i*dx:L+(W-L)/2-7,Y=v=>T0+(H-B-T0)*(1-Math.min(100,Math.max(0,v))/100);
+ g.font='11px sans-serif';g.lineWidth=1;g.strokeStyle=bd;g.fillStyle=mut;g.textAlign='right';
+ for(let i=0;i<=4;i++){const y=Y(i*25);g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillText(i*25+'%',L-4,y+4)}
+ g.textAlign='center';const step=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((W-L)/54))));labels.forEach((l,i)=>{if(i%step==0)g.fillText(l,X(i),H-6)});
+ let lx=L;g.textAlign='left';
+ series.forEach(s=>{const t='● '+s.name;g.fillStyle=s.color;g.fillText(t,lx,12);lx+=g.measureText(t).width+16;
+  g.strokeStyle=s.color;g.lineWidth=2;g.setLineDash(s.dash?[6,5]:[]);g.beginPath();let st=false;
+  s.vals.forEach((v,i)=>{if(v==null){st=false;return}if(st)g.lineTo(X(i),Y(v));else g.moveTo(X(i),Y(v));st=true});g.stroke();g.setLineDash([]);
+  if(!s.dash)s.vals.forEach((v,i)=>{if(v==null)return;g.beginPath();g.arc(X(i),Y(v),3.5,0,7);g.fillStyle=s.color;g.fill()})})}
+function stackChart(id,labels,series){const c=$(id);if(!c||!c.clientWidth)return;c.width=c.clientWidth;
+ const g=c.getContext('2d'),W=c.width,H=c.height,cs=getComputedStyle(document.body),mut=cs.getPropertyValue('--mut'),bd=cs.getPropertyValue('--bd');
+ g.clearRect(0,0,W,H);const L=40,B=22,T0=26,n=labels.length,tot=labels.map((_,i)=>series.reduce((a,s)=>a+(s.vals[i]||0),0)),mx=Math.max(1,...tot),bw=(W-L-6)/n;
+ g.font='11px sans-serif';g.lineWidth=1;g.strokeStyle=bd;g.fillStyle=mut;g.textAlign='right';
+ for(let i=0;i<=4;i++){const y=T0+(H-B-T0)*(1-i/4);g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillText(Math.round(mx*i/4),L-4,y+4)}
+ const step=Math.max(1,Math.ceil(n/Math.max(1,Math.floor((W-L)/54))));
+ labels.forEach((l,i)=>{let y=H-B;series.forEach(s=>{const v=s.vals[i]||0,hh=v/mx*(H-B-T0);g.fillStyle=s.color;g.fillRect(L+i*bw+bw*.18,y-hh,bw*.64,hh);y-=hh});
+  if(i%step==0){g.fillStyle=mut;g.textAlign='center';g.fillText(l,L+i*bw+bw/2,H-6)}});
+ let lx=L;g.textAlign='left';series.forEach(s=>{const t='■ '+s.name;g.fillStyle=s.color;g.fillText(t,lx,12);lx+=g.measureText(t).width+16})}
+function mock(){const all=state.mocks,keep=$('mkFilter').value||'all';
+ const ser=[...new Set(all.map(m=>m.series))];
+ $('mkFilter').innerHTML='<option value="all">All series</option>'+ser.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');$('mkFilter').value=ser.includes(keep)?keep:'all';
+ $('mkSeriesL').innerHTML=ser.map(s=>`<option value="${esc(s)}">`).join('');
+ const sel=$('mkFilter').value,L=all.filter(m=>sel=='all'||m.series==sel).sort((a,b)=>a.date.localeCompare(b.date)||a.ts-b.ts);
+ const M=L.map(mkM),avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null},p=x=>x==null?'-':Math.round(x)+'%';
+ const sp=M.map(x=>x.sp),n=L.length,tgt=state.mkTarget||70;
+ const bi=n?sp.indexOf(Math.max(...sp)):-1,last=n?sp[n-1]:null,prv=n>1?sp[n-2]:null;
+ const ranks=L.filter(m=>m.rank!=null).map(m=>m.rank),pcts=L.filter(m=>m.pct!=null).map(m=>m.pct);
+ const cards=[['Tests taken',n,sel=='all'?ser.length+' series':''],['Average score',p(avg(sp)),'target '+tgt+'%'],
+  ['Best score',n?p(sp[bi]):'-',n?esc(L[bi].name):''],['Latest',n?p(last):'-',prv!=null?(last>=prv?'▲ ':'▼ ')+Math.abs(Math.round(last-prv))+' pts vs previous':''],
+  ['Avg accuracy',p(avg(M.map(x=>x.acc))),'correct / attempted'],['Attempt rate',p(avg(M.map(x=>x.att))),'attempted / total'],
+  ['Time used',p(avg(M.map(x=>x.tu))),'of allotted time'],['Best rank / %ile',(ranks.length?'#'+Math.min(...ranks):'-')+' / '+(pcts.length?Math.max(...pcts):'-'),'']];
+ $('mkCards').innerHTML=cards.map(c=>`<div class="card"><div class="mut">${c[0]}</div><div class="big" style="font-size:22px">${c[1]}</div><div class="mut">${c[2]}</div></div>`).join('');
+ const labs=L.map(m=>m.date.slice(5)+(L.length<9?' '+m.name.slice(0,8):'')),ma=sp.map((_,i)=>{const s=sp.slice(Math.max(0,i-2),i+1);return s.reduce((a,b)=>a+b,0)/s.length});
+ multiLine('cMkScore',labs,[{name:'Score %',vals:sp,color:'#4cc9f0'},{name:'3-test average',vals:ma,color:'#a78bfa'},{name:'Target',vals:sp.map(()=>tgt),color:'#fbbf24',dash:true}]);
+ multiLine('cMkAcc',labs,[{name:'Accuracy',vals:M.map(x=>x.acc),color:'#34d399'},{name:'Attempt rate',vals:M.map(x=>x.att),color:'#fbbf24'}]);
+ stackChart('cMkStack',labs,[{name:'Correct',vals:L.map(m=>m.c||0),color:'#34d399'},{name:'Wrong',vals:L.map(m=>m.w||0),color:'#fb7185'},{name:'Skipped',vals:L.map(m=>m.u||0),color:'#64748b'}]);
+ const ins=[];
+ if(n>=2){const k=Math.min(3,Math.floor(n/2)),a=avg(sp.slice(-k)),b=avg(sp.slice(-2*k,-k));if(b!=null)ins.push(a>=b?`📈 Your last ${k} tests average ${p(a)}, up ${Math.round(a-b)} points from the ${k} before.`:`📉 Your last ${k} tests average ${p(a)}, down ${Math.round(b-a)} points from the ${k} before.`)}
+ if(n>=3){const r=sp.slice(-8),m=r.length,xm=(m-1)/2,ym=r.reduce((a,b)=>a+b,0)/m;let nu=0,de=0;r.forEach((y,i)=>{nu+=(i-xm)*(y-ym);de+=(i-xm)**2});const sl=de?nu/de:0;
+  ins.push(`🔮 Based on your recent trend (${sl>=0?'+':''}${sl.toFixed(1)} pts per test), your next score is projected near ${Math.max(0,Math.min(100,Math.round(ym+sl*(m-xm)))) }%.`)}
+ if(n){const gap=tgt-sp[n-1];ins.push(gap>0?`🎯 You are ${Math.round(gap)} points below your ${tgt}% target on the latest test.`:`🎯 You beat your ${tgt}% target on the latest test.`)}
+ const att=avg(M.map(x=>x.att)),acc=avg(M.map(x=>x.acc)),tu=avg(M.map(x=>x.tu));
+ if(att!=null&&att<85)ins.push(`⏭️ You skip about ${Math.round(100-att)}% of questions. Attempting more of the ones you can solve may lift your score.`);
+ if(acc!=null&&acc<75)ins.push(`🎯 Accuracy averages ${p(acc)}. Slowing down on easy questions could save marks.`);
+ if(tu!=null&&tu<85)ins.push(`⏱️ You finish in about ${p(tu)} of the time, so you may have spare time to revise answers.`);
+ if(tu!=null&&tu>=98)ins.push('⏱️ You use almost all the allotted time. Practise pacing and skip-and-return.');
+ if(n>=3){const m=sp.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(sp.reduce((a,b)=>a+(b-m)**2,0)/n);ins.push(sd<6?`🧱 Your scores are consistent (spread ±${sd.toFixed(1)} pts).`:`🎢 Your scores swing a lot (±${sd.toFixed(1)} pts). Look at what differed in your best and worst tests.`)}
+ if(sel=='all'&&ser.length>1){const bs=ser.map(s=>({s:s,a:avg(all.filter(m=>m.series==s).map(m=>m.score/m.total*100))})).sort((a,b)=>b.a-a.a);ins.push(`🏆 Best series: ${esc(bs[0].s)} (${p(bs[0].a)} avg). Weakest: ${esc(bs[bs.length-1].s)} (${p(bs[bs.length-1].a)}).`)}
+ $('mkIns').innerHTML=ins.map(x=>`<div class="ins">${x}</div>`).join('')||'<p class="mut">Add mock tests to unlock insights.</p>';
+ $('mkList').innerHTML=[...L].reverse().map(m=>{const x=mkM(m);return `<div class="item" style="align-items:flex-start"><details class="t"><summary><b>${esc(m.name)}</b> <span class="chip">${esc(m.series)}</span> <span class="mut">${m.date}</span> · <b>${m.score}/${m.total}</b> (${Math.round(x.sp)}%)${x.acc!=null?' · acc '+Math.round(x.acc)+'%':''}${m.rank!=null?' · rank '+m.rank:''}${m.pct!=null?' · '+m.pct+' %ile':''}</summary><div class="jtext">${m.c!=null||m.w!=null||m.u!=null?'Correct '+(m.c??'-')+' · Wrong '+(m.w??'-')+' · Skipped '+(m.u??'-')+(m.time!=null?' · Time '+m.time+'/'+(m.dur??'-')+' min':'')+'\n':''}${esc(m.note||'')}</div></details><button class="btn sec" onclick="delMock('${m.id}')">✕</button></div>`}).join('')||'<p class="mut">No tests yet.</p>'}
+function exportMk(){dl('mock-tests.csv','date,name,series,score,total,percent,correct,wrong,unattempted,time,duration,rank,percentile,note\n'+state.mocks.map(m=>[m.date,'"'+m.name.replace(/"/g,'""')+'"','"'+m.series.replace(/"/g,'""')+'"',m.score,m.total,Math.round(m.score/m.total*1000)/10,m.c??'',m.w??'',m.u??'',m.time??'',m.dur??'',m.rank??'',m.pct??'','"'+(m.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv')}
+function setName(){state.name=$('nameIn').value.trim();state.nameAsked=true;save();render()}
+function setGoal(){state.goal=+$('goalIn').value||120;save();render()}
+
+// backup
+function dl(name,txt,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click()}
+function exportData(){dl('study-backup-'+dkey(new Date())+'.json',JSON.stringify(state,null,2),'application/json')}
+function exportCSV(){dl('sessions.csv','date,subject,minutes,note\n'+state.sessions.map(s=>[s.date,subOf(s.subject).name,s.min,'"'+(s.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv')}
+function importData(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.subjects)throw 0;state=d;save();location.reload()}catch(e){alert('Invalid file')}};r.readAsText(f)}
+load();
+</script></body></html>
