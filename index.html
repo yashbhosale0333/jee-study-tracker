@@ -296,7 +296,8 @@ const subOf=id=>state.subjects.find(s=>s.id==id)||{name:'(deleted)',color:'#999'
 async function load(){
  let ls=localStorage.getItem('studyData');
  try{const r=await fetch('/api/data');if(r.ok){const d=await r.json();hasServer=true;
-   if(d&&d.subjects)state=d;else if(ls)state=JSON.parse(ls);}}catch(e){if(ls)state=JSON.parse(ls)}
+   if(d&&d.subjects)state=d;else if(ls)state=JSON.parse(ls);}}catch(e){}
+ if(!hasServer&&ls){try{state=JSON.parse(ls)}catch(e){}}
  $('st').textContent=hasServer?'💾 saved to file':'💾 browser storage only';
  init();
 }
