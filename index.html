@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My Study Tracker</title>
 <style>
-:root{--bg:#070a18;--card:rgba(15,21,46,.74);--tx:#e8edff;--mut:#8a98c0;--ac:#4cc9f0;--ac2:#a78bfa;--ac3:#f472b6;--bd:rgba(110,140,255,.22)}
+:root{--acr:76,201,240;--ac2r:167,139,250;--bg:#070a18;--card:rgba(15,21,46,.74);--tx:#e8edff;--mut:#8a98c0;--ac:#4cc9f0;--ac2:#a78bfa;--ac3:#f472b6;--bd:rgba(110,140,255,.22)}
 body.light{--bg:#eef2fb;--card:rgba(255,255,255,.9);--tx:#14213d;--mut:#586a8f;--ac:#0284c7;--ac2:#7c3aed;--ac3:#db2777;--bd:rgba(80,100,200,.25)}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx)}
 header{display:flex;gap:10px;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);flex-wrap:wrap}
@@ -34,54 +34,54 @@ input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(
 .ins{padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
 
 body{font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh;
- background:radial-gradient(1200px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(76,201,240,.14),transparent 55%),var(--bg);
+ background:radial-gradient(1200px 600px at 80% -10%,rgba(167,139,250,.16),transparent 60%),radial-gradient(900px 600px at -10% 10%,rgba(var(--acr),.14),transparent 55%),var(--bg);
  background-attachment:fixed}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:linear-gradient(rgba(76,201,240,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,201,240,.05) 1px,transparent 1px);background-size:44px 44px;
+ background-image:linear-gradient(rgba(var(--acr),.05) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--acr),.05) 1px,transparent 1px);background-size:44px 44px;
  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px)}
 body.light::after{display:none}
 header,main{position:relative;z-index:1}
-header{position:sticky;top:0;z-index:5;background:rgba(4,10,20,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);box-shadow:0 0 24px rgba(76,201,240,.12)}
+header{position:sticky;top:0;z-index:5;background:rgba(4,10,20,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);box-shadow:0 0 24px rgba(var(--acr),.12)}
 body.light header{background:rgba(255,255,255,.85)}
 header h1{font-family:ui-monospace,"DejaVu Sans Mono",monospace;letter-spacing:.2em;font-size:18px;color:var(--ac);text-shadow:0 0 12px var(--ac)}
 header h1 span{color:var(--ac2)}
 nav{display:flex;flex-wrap:wrap;gap:2px}
 nav button{background:transparent;color:var(--mut);border:0;border-bottom:2px solid transparent;border-radius:0;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
-nav button.off{color:var(--mut)}nav button.off:hover{color:var(--tx);background:rgba(76,201,240,.07)}
-nav button:not(.off){color:var(--ac);border-bottom-color:var(--ac);text-shadow:0 0 10px var(--ac);background:rgba(76,201,240,.08)}
-.btn{background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:4px;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s;box-shadow:inset 0 0 8px rgba(76,201,240,.12)}
+nav button.off{color:var(--mut)}nav button.off:hover{color:var(--tx);background:rgba(var(--acr),.07)}
+nav button:not(.off){color:var(--ac);border-bottom-color:var(--ac);text-shadow:0 0 10px var(--ac);background:rgba(var(--acr),.08)}
+.btn{background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:4px;font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s;box-shadow:inset 0 0 8px rgba(var(--acr),.12)}
 .btn:hover{background:var(--ac);color:#02121a;box-shadow:0 0 16px var(--ac)}
-.btn.sec{color:var(--tx);border-color:var(--bd);box-shadow:none}.btn.sec:hover{border-color:var(--ac);background:rgba(76,201,240,.12);color:var(--tx);box-shadow:none}
+.btn.sec{color:var(--tx);border-color:var(--bd);box-shadow:none}.btn.sec:hover{border-color:var(--ac);background:rgba(var(--acr),.12);color:var(--tx);box-shadow:none}
 .btn.red{color:#fb7185;border-color:#fb7185;background:transparent}.btn.red:hover{background:#fb7185;color:#fff;box-shadow:0 0 16px #fb7185}
-.card{position:relative;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--bd);border-radius:6px;box-shadow:0 0 22px rgba(76,201,240,.06),inset 0 0 30px rgba(76,201,240,.03);transition:.25s}
-.card:hover{border-color:rgba(76,201,240,.45);box-shadow:0 0 26px rgba(76,201,240,.14)}
+.card{position:relative;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--bd);border-radius:6px;box-shadow:0 0 22px rgba(var(--acr),.06),inset 0 0 30px rgba(var(--acr),.03);transition:.25s}
+.card:hover{border-color:rgba(var(--acr),.45);box-shadow:0 0 26px rgba(var(--acr),.14)}
 .card::before,.card::after{content:"";position:absolute;width:12px;height:12px;border:2px solid var(--ac);pointer-events:none;opacity:.8}
 .card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
 .card>b:first-child,.hero b.k{font-family:ui-monospace,"DejaVu Sans Mono",monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--ac)}
 .mut{color:var(--mut)}.grid .card .mut:first-child{font-family:ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
-.big{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--tx);text-shadow:0 0 14px rgba(76,201,240,.55)}
+.big{font-family:ui-monospace,"DejaVu Sans Mono",monospace;color:var(--tx);text-shadow:0 0 14px rgba(var(--acr),.55)}
 input,select,textarea{background:rgba(0,0,0,.28);border:1px solid var(--bd);border-radius:4px;color:var(--tx);transition:.2s}
 body.light input,body.light select,body.light textarea{background:rgba(255,255,255,.7)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 10px rgba(76,201,240,.4)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 10px rgba(var(--acr),.4)}
 select option{background:#0a1626;color:#d6f4ff}body.light select option{background:#fff;color:#10243a}
 input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
-.bar{background:rgba(76,201,240,.1);height:8px;border-radius:2px}
+.bar{background:rgba(var(--acr),.1);height:8px;border-radius:2px}
 .bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:0 0 10px var(--ac);transition:width .6s}
-.item{border-bottom:1px solid var(--bd)}.item:hover{background:rgba(76,201,240,.04)}
+.item{border-bottom:1px solid var(--bd)}.item:hover{background:rgba(var(--acr),.04)}
 .tag{border-radius:2px;font-family:ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 0 8px rgba(255,255,255,.1)}
-.heat div{border-radius:2px;background:rgba(76,201,240,.07)}
-.heat div[style*=rgba]{box-shadow:0 0 6px rgba(76,201,240,.55)}
-.timer{font-family:ui-monospace,"DejaVu Sans Mono",monospace;text-shadow:0 0 18px rgba(76,201,240,.7)}
-.ringwrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(76,201,240,.1),transparent 65%);pointer-events:none}
-.rbg{stroke:rgba(76,201,240,.12)}.rfg{filter:drop-shadow(0 0 7px rgba(76,201,240,.8))}
+.heat div{border-radius:2px;background:rgba(var(--acr),.07)}
+.heat div[style*=rgba]{box-shadow:0 0 6px rgba(var(--acr),.55)}
+.timer{font-family:ui-monospace,"DejaVu Sans Mono",monospace;text-shadow:0 0 18px rgba(var(--acr),.7)}
+.ringwrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(var(--acr),.1),transparent 65%);pointer-events:none}
+.rbg{stroke:rgba(var(--acr),.12)}.rfg{filter:drop-shadow(0 0 7px rgba(var(--acr),.8))}
 .rdeco{fill:none;stroke:var(--ac2);stroke-width:1;stroke-dasharray:2 7;opacity:.6;transform-origin:110px 110px;animation:spin 40s linear infinite}
 .rdeco2{fill:none;stroke:var(--ac);stroke-width:1;stroke-dasharray:30 12;opacity:.35;transform-origin:110px 110px;animation:spin 25s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pulse{50%{opacity:.45}}
 section:not(.hide){animation:fade .35s ease}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,rgba(76,201,240,.1),rgba(167,139,250,.1)),var(--card)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;background:linear-gradient(120deg,rgba(var(--acr),.1),rgba(167,139,250,.1)),var(--card)}
 @media(max-width:700px){.hero{grid-template-columns:1fr}}
 .hgreet{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}
 .hclock{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:44px;font-weight:700;color:var(--ac);text-shadow:0 0 18px var(--ac);line-height:1.1;margin:4px 0}
@@ -90,12 +90,12 @@ section:not(.hide){animation:fade .35s ease}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;margin-right:6px;animation:pulse 2s infinite}
 .minis{display:flex;gap:18px;justify-content:center}
 .mini{position:relative;width:128px;height:128px;text-align:center}.mini svg{width:100%;height:100%}
-.mbg{fill:none;stroke:rgba(76,201,240,.13);stroke-width:7}
+.mbg{fill:none;stroke:rgba(var(--acr),.13);stroke-width:7}
 .mfg{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;stroke-dasharray:263.9;stroke-dashoffset:263.9;transform:rotate(-90deg);transform-origin:50px 50px;transition:stroke-dashoffset .8s;filter:drop-shadow(0 0 5px var(--ac))}
 .mfg.q{stroke:var(--ac2);filter:drop-shadow(0 0 5px var(--ac2))}
 .mc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .mc b{font-family:ui-monospace,monospace;font-size:18px}.mc span{font-size:9px;letter-spacing:.14em;color:var(--mut)}
-::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(76,201,240,.3);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(var(--acr),.3);border-radius:4px}::-webkit-scrollbar-track{background:transparent}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 details>summary{cursor:pointer;list-style:none;outline:0}details>summary::-webkit-details-marker{display:none}
 .jtext{white-space:pre-wrap;padding:8px 0 4px;color:var(--tx);font-size:14px;line-height:1.55}
@@ -103,7 +103,7 @@ details>summary{cursor:pointer;list-style:none;outline:0}details>summary::-webki
 .hgreet{font-size:15px}
 
 /* palette v2 */
-body{background:radial-gradient(1000px 600px at 85% -10%,rgba(167,139,250,.2),transparent 60%),radial-gradient(900px 600px at -10% 5%,rgba(76,201,240,.15),transparent 55%),radial-gradient(700px 500px at 50% 120%,rgba(244,114,182,.1),transparent 60%),var(--bg)}
+body{background:radial-gradient(1000px 600px at 85% -10%,rgba(167,139,250,.2),transparent 60%),radial-gradient(900px 600px at -10% 5%,rgba(var(--acr),.15),transparent 55%),radial-gradient(700px 500px at 50% 120%,rgba(244,114,182,.1),transparent 60%),var(--bg)}
 body.light{background:radial-gradient(900px 500px at 90% -10%,rgba(124,58,237,.12),transparent 60%),radial-gradient(800px 500px at -10% 0,rgba(2,132,199,.12),transparent 55%),var(--bg)}
 header{background:rgba(9,12,30,.82)}
 header h1{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
@@ -112,28 +112,109 @@ header h1 span{color:inherit}
 body.light .card{background:var(--card);box-shadow:0 4px 18px rgba(60,80,160,.12)}
 .card:hover{border-color:rgba(167,139,250,.5);box-shadow:0 6px 28px rgba(110,100,255,.2)}
 .card::before,.card::after{border-color:var(--ac2)}
-.big{text-shadow:0 0 14px rgba(76,201,240,.35)}
+.big{text-shadow:0 0 14px rgba(var(--acr),.35)}
 .bar i{background:linear-gradient(90deg,var(--ac),var(--ac2) 60%,var(--ac3));box-shadow:0 0 10px rgba(167,139,250,.6)}
-.hero{background:linear-gradient(120deg,rgba(76,201,240,.13),rgba(167,139,250,.14) 55%,rgba(244,114,182,.1)),var(--card)}
+.hero{background:linear-gradient(120deg,rgba(var(--acr),.13),rgba(167,139,250,.14) 55%,rgba(244,114,182,.1)),var(--card)}
 .hgreet{color:var(--ac3)}.hclock{color:var(--tx);text-shadow:0 0 22px rgba(167,139,250,.6)}
-.rfg{filter:drop-shadow(0 0 7px rgba(76,201,240,.7))}
+.rfg{filter:drop-shadow(0 0 7px rgba(var(--acr),.7))}
 .rin2bg{fill:none;stroke:rgba(244,114,182,.14);stroke-width:5}
 .rin2{fill:none;stroke:#f472b6;stroke-width:5;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;transition:stroke-dashoffset .45s linear,opacity .3s;filter:drop-shadow(0 0 5px rgba(244,114,182,.7))}
-.mfg{filter:drop-shadow(0 0 5px rgba(76,201,240,.7))}.mfg.q{stroke:var(--ac3);filter:drop-shadow(0 0 5px rgba(244,114,182,.7))}
-.btn:hover{background:var(--ac);color:#06101c;box-shadow:0 0 16px rgba(76,201,240,.6)}
+.mfg{filter:drop-shadow(0 0 5px rgba(var(--acr),.7))}.mfg.q{stroke:var(--ac3);filter:drop-shadow(0 0 5px rgba(244,114,182,.7))}
+.btn:hover{background:var(--ac);color:#06101c;box-shadow:0 0 16px rgba(var(--acr),.6)}
 nav button:not(.off){background:rgba(167,139,250,.12);border-bottom-color:var(--ac2);color:var(--tx);text-shadow:none}
 .tag{box-shadow:none}
 ::-webkit-scrollbar-thumb{background:rgba(167,139,250,.4)}
+
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ach{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.ach.lock{opacity:.5;filter:grayscale(1)}.ach .ai{font-size:26px}.ach b{display:block;margin:4px 0 2px}
+.bossc{border-left:4px solid #fb7185}.bossc.won{border-left-color:#34d399;opacity:.85}.bossc.lost{border-left-color:#64748b;opacity:.6}
+.hpbar{height:14px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0}.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#fb7185,#f97316)}
+.ov{position:fixed;inset:0;background:rgba(3,6,20,.82);z-index:999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ovb{background:var(--card);border:1px solid var(--ac);box-shadow:0 0 50px var(--ac);border-radius:18px;padding:28px 34px;text-align:center;max-width:340px;animation:pop .5s ease;position:relative;z-index:2;backdrop-filter:blur(10px)}
+.ovb.pen{border-color:#fb7185;box-shadow:0 0 50px #fb7185;animation:shake .5s}.ovb .ovi{font-size:64px}.ovb h2{margin:8px 0}
+.cf{position:absolute;top:-20px;width:9px;height:14px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+
+.app{display:flex;min-height:100vh}.ctn{flex:1;min-width:0}
+.side{width:236px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--card);border-right:1px solid var(--bd);padding:14px 10px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(10px);z-index:30}
+.brand{font-size:20px;font-weight:800;letter-spacing:.06em;padding:4px 8px}.brand span{color:var(--ac)}
+.prof{border:1px solid var(--bd);border-radius:12px;padding:10px;background:rgba(var(--acr),.06)}.pn{font-weight:700;font-size:15px}.prof .bar{margin:6px 0}
+#nav{display:block;flex:1}.ng{display:flex;justify-content:space-between;font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:12px 10px 4px;cursor:pointer;user-select:none}.ng i{font-style:normal}
+#nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:var(--tx);padding:9px 12px;border-radius:10px;margin:1px 0}
+#nav button:hover{background:var(--bd)}#nav button:not(.off){background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:600}#nav button span{width:20px;text-align:center}
+.sfoot{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.top{display:flex;align-items:center;gap:12px;padding:12px 22px;border-bottom:1px solid var(--bd);position:sticky;top:0;background:var(--bg);z-index:20}.top h2{margin:0;font-size:20px;flex:1}
+.burger{display:none}.bk{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:14px}.two .card{margin:0}
+main{max-width:1100px}
+@media(max-width:820px){.side{position:fixed;left:-260px;top:0;transition:left .25s;width:250px}.side.open{left:0}.burger{display:inline-block}
+ .bk.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25}.two{grid-template-columns:1fr}.top{padding:10px 14px}}
+
+/* ===== v3 design refresh ===== */
+body[data-theme=aurora]{--bg:#041411;--ac:#34d399;--ac2:#22d3ee;--ac3:#a3e635;--acr:52,211,153;--ac2r:34,211,238}
+body[data-theme=sunset]{--bg:#160b0d;--ac:#fb923c;--ac2:#f472b6;--ac3:#fbbf24;--acr:251,146,60;--ac2r:244,114,182}
+body[data-theme=royal]{--bg:#0c0719;--ac:#a78bfa;--ac2:#f472b6;--ac3:#60a5fa;--acr:167,139,250;--ac2r:244,114,182}
+body[data-theme=nebula]{--bg:#070a18;--ac:#4cc9f0;--ac2:#a78bfa;--ac3:#f472b6;--acr:76,201,240;--ac2r:167,139,250}
+body.light[data-theme=aurora]{--ac:#059669;--ac2:#0891b2;--acr:5,150,105;--ac2r:8,145,178}
+body.light[data-theme=sunset]{--ac:#ea580c;--ac2:#db2777;--acr:234,88,12;--ac2r:219,39,119}
+body.light[data-theme=royal]{--ac:#7c3aed;--ac2:#db2777;--acr:124,58,237;--ac2r:219,39,119}
+body.light[data-theme=nebula]{--ac:#0284c7;--ac2:#7c3aed;--acr:2,132,199;--ac2r:124,58,237}
+body.light{--bg:#f1f4fb;--tx:#16213e;--mut:#5b6b8c;--card:rgba(255,255,255,.9);--bd:rgba(var(--acr),.28)}
+body{--bd:rgba(var(--acr),.2);--card:rgba(255,255,255,.05);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+ background:radial-gradient(900px 520px at 85% -8%,rgba(var(--ac2r),.22),transparent 60%),radial-gradient(800px 520px at -5% 8%,rgba(var(--acr),.17),transparent 55%),radial-gradient(700px 420px at 50% 112%,rgba(var(--ac2r),.10),transparent 60%),var(--bg);background-attachment:fixed}
+body.light{--bd:rgba(var(--acr),.28);--card:rgba(255,255,255,.9)}
+body::after{display:none}body::before{opacity:.45}
+.card{border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.22);backdrop-filter:blur(14px)}
+body.light .card{box-shadow:0 6px 24px rgba(40,60,120,.10)}
+.card::before,.card::after{display:none}
+.card:hover{border-color:rgba(var(--acr),.5);box-shadow:0 10px 34px rgba(var(--acr),.14)}
+.grid .card:hover,.two .card:hover,.g2 .card:hover,.ach:hover{transform:translateY(-2px)}
+.card>b:first-child{font-size:12px;letter-spacing:.12em}
+.big{font-family:inherit;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-shadow:none}
+.timer{text-shadow:0 0 22px rgba(var(--acr),.45)}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06101c;border:0;border-radius:10px;font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none;padding:9px 16px;box-shadow:0 4px 14px rgba(var(--acr),.28)}
+body.light .btn{color:#fff}
+.btn:hover{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 6px 20px rgba(var(--acr),.42)}
+.btn.sec{background:rgba(var(--acr),.1);color:var(--tx);border:1px solid var(--bd);box-shadow:none;filter:none}
+.btn.sec:hover{background:rgba(var(--acr),.2);color:var(--tx);box-shadow:none;transform:none}
+.btn.red{background:rgba(251,113,133,.12);color:#fb7185;border:1px solid #fb7185;box-shadow:none}.btn.red:hover{background:#fb7185;color:#fff}
+input,select,textarea{border-radius:10px;padding:9px 11px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(var(--acr),.25)}
+.bar{height:9px;border-radius:99px}.bar i{border-radius:99px;box-shadow:0 0 12px rgba(var(--acr),.5)}
+.tag{border-radius:99px;text-transform:none;letter-spacing:0}
+.side{background:rgba(7,10,24,.82);background:color-mix(in srgb,var(--bg) 80%,transparent);border-right:1px solid var(--bd)}
+.top{background:rgba(7,10,24,.8);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px)}
+.top h2{background:linear-gradient(90deg,var(--tx),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-family:ui-monospace,"DejaVu Sans Mono",monospace;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.brand span{color:transparent}
+#nav button{font-family:inherit;text-transform:none;letter-spacing:0;font-size:14px;border-bottom:0;text-shadow:none;color:var(--tx);transition:.15s}
+#nav button.off{color:var(--mut)}#nav button.off:hover{color:var(--tx);background:rgba(var(--acr),.12)}
+#nav button:not(.off){background:linear-gradient(90deg,var(--ac),var(--ac2));color:#06101c;font-weight:700;box-shadow:0 4px 16px rgba(var(--acr),.35)}
+body.light #nav button:not(.off){color:#fff}
+.prof{background:linear-gradient(135deg,rgba(var(--acr),.14),rgba(var(--ac2r),.12));border-radius:14px}
+.hero{background:linear-gradient(120deg,rgba(var(--acr),.14),rgba(var(--ac2r),.14)),var(--card);border-radius:20px}
+.hq{font-size:18px;font-style:italic;line-height:1.5;cursor:pointer;margin:6px 0 12px;color:var(--tx)}.hq small{display:block;font-style:normal;font-size:12px;color:var(--ac2);margin-top:4px;letter-spacing:.04em}
+.cq{font-size:12px;font-style:italic;color:var(--mut);padding:8px 10px;border-left:3px solid var(--ac);margin:0 4px;line-height:1.5}.cq small{font-style:normal;color:var(--ac2)}
+.sws{display:flex;gap:7px}.sw{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;opacity:.65;transition:.15s}.sw:hover{opacity:1}.sw.on{border-color:var(--tx);opacity:1;transform:scale(1.1)}
+.ovb.tour{max-width:460px;width:92%}.dots{margin:14px 0}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bd);margin:0 3px;transition:.2s}.dots i.on{background:var(--ac);width:22px;border-radius:9px}
+.how{margin:8px 0;padding-left:20px;line-height:1.7;font-size:14px}.how li{margin:5px 0}
+code{background:var(--bd);padding:1px 6px;border-radius:5px;font-size:12px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(var(--acr),.3);border-radius:9px}::-webkit-scrollbar-track{background:transparent}
 </style></head><body>
-<header><h1>◈ STUDY<span>.OS</span></h1>
-<nav id="nav"></nav><button class="btn sec" onclick="toggleDark()">🌓</button><small id="st"></small></header>
+<div class="app"><div class="bk" id="bk" onclick="toggleSide()"></div>
+<aside class="side" id="side"><div class="brand">◈ STUDY<span>.OS</span></div><div class="prof" id="prof"></div><nav id="nav"></nav>
+<div class="cq">“Track each minute of genuine study, and never cheat on yourself.”<br><small>— Yash Bhosale</small></div>
+<div class="sfoot"><div class="sws"><span class="sw" data-t="nebula" style="background:linear-gradient(135deg,#4cc9f0,#a78bfa)" onclick="setTheme('nebula')" title="Nebula"></span><span class="sw" data-t="aurora" style="background:linear-gradient(135deg,#34d399,#22d3ee)" onclick="setTheme('aurora')" title="Aurora"></span><span class="sw" data-t="sunset" style="background:linear-gradient(135deg,#fb923c,#f472b6)" onclick="setTheme('sunset')" title="Sunset"></span><span class="sw" data-t="royal" style="background:linear-gradient(135deg,#a78bfa,#f472b6)" onclick="setTheme('royal')" title="Royal"></span></div><button class="btn sec" onclick="toggleDark()" title="Light / dark">🌓</button></div><small id="st" class="mut" style="padding:0 6px"></small></aside>
+<div class="ctn"><div class="top"><button class="btn sec burger" onclick="toggleSide()">☰</button><h2 id="pgTitle"></h2><span class="mut" id="topInfo"></span></div>
 <main>
 <section id="p-dash">
  <div class="card hero">
   <div>
-   <div class="hgreet" id="hGreet"></div><div class="hclock" id="hTag" style="font-size:30px">A long way to go.</div><div class="hdate" id="hDate"></div>
+   <div class="hgreet" id="hGreet"></div><div class="hq" onclick="nextQ()" title="Click for another quote"><span id="hQ"></span><small id="hQa"></small></div><div class="hdate" id="hDate"></div>
    <div class="hrank"><span class="dot"></span><b class="k" id="hRank"></b></div>
-   <div class="bar"><i id="xpBar" style="width:0"></i></div><div class="mut" id="xpTxt" style="margin-top:4px"></div>
+   <div class="bar"><i id="xpBar" style="width:0"></i></div><div class="mut" id="xpTxt" style="margin-top:4px"></div><div class="mut" id="gStat" style="margin-top:2px"></div>
   </div>
   <div class="minis">
    <div class="mini"><svg viewBox="0 0 100 100"><circle class="mbg" cx="50" cy="50" r="42"/><circle id="rgSc" class="mfg" cx="50" cy="50" r="42"/></svg><div class="mc"><b id="rgSt">0m</b><span>STUDY</span></div></div>
@@ -144,15 +225,16 @@ nav button:not(.off){background:rgba(167,139,250,.12);border-bottom-color:var(--
   <div class="card"><div class="mut">Today</div><div class="big" id="sToday">0m</div>
    <div class="bar"><i id="goalBar" style="width:0"></i></div><div class="mut" id="goalTxt"></div></div>
   <div class="card"><div class="mut">This week</div><div class="big" id="sWeek">0m</div></div>
-  <div class="card"><div class="mut">🔥 Streak</div><div class="big" id="sStreak">0</div></div>
+  <div class="card"><div class="mut">🔥 Streak</div><div class="big" id="sStreak">0</div><div class="mut" id="sStreak2"></div></div>
   <div class="card"><div class="mut">All time</div><div class="big" id="sAll">0h</div></div>
   <div class="card"><div class="mut">✅ Questions today</div><div class="big" id="sQ">0</div>
    <div class="bar"><i id="qBar" style="width:0"></i></div><div class="mut" id="qTxt"></div></div>
  </div>
- <div class="card"><b>Last 7 days</b><canvas id="chart" height="180" style="width:100%"></canvas></div>
+ <div class="card" id="gCard"></div>
+ <div class="two"><div class="card"><b>Last 7 days</b><canvas id="chart" height="180" style="width:100%"></canvas></div>
  <div class="card"><b>Last 16 weeks</b><div class="heat" id="heat" style="margin-top:8px"></div></div>
  <div class="card"><b>By subject (all time)</b><div id="bySub"></div></div>
- <div class="card"><b>Open to-dos</b><div id="dashTodo"></div></div>
+ <div class="card"><b>Open to-dos</b><div id="dashTodo"></div></div></div>
 </section>
 
 <section id="p-timer" class="hide">
@@ -259,10 +341,58 @@ nav button:not(.off){background:rgba(167,139,250,.12);border-bottom-color:var(--
   <div id="todoList"></div></div>
 </section>
 
+
+<section id="p-tut" class="hide">
+ <div class="card"><b>Welcome to STUDY.OS</b>
+  <p class="mut" style="font-size:14px;line-height:1.6">Your personal study command centre: track honest study time, questions and mock tests, and earn XP, ranks and badges for consistency.</p>
+  <div class="row"><button class="btn" onclick="showTour(0)">▶ Replay the quick tour</button></div></div>
+ <div class="card"><b>Quick start in 5 steps</b>
+  <ol class="how"><li><b>Add your subjects</b> in Subjects &amp; Profile and set your name and daily goal.</li>
+  <li><b>Start the timer</b>, choose a subject, study, then press <b>Stop</b>. The session is saved only when you stop.</li>
+  <li><b>Log questions</b> you solved (with how many were correct) in the Questions tab.</li>
+  <li><b>Add to-dos</b> and tick them off for 10 XP each.</li>
+  <li><b>Check the Dashboard</b> every day to see your rings, streak, combo and bosses.</li></ol></div>
+ <div class="g2">
+  <div class="card"><b>⏱ Timer</b><p class="mut">Stopwatch (ring fills toward your daily goal), Pomodoro, Focus, Deep and custom countdowns plus breaks. You can also log a past session manually on this page.</p></div>
+  <div class="card"><b>✅ To-Do and 📝 Notes</b><p class="mut">Tasks with priority, due date and subject. Notes is a free scratchpad that saves as you type.</p></div>
+  <div class="card"><b>✏ Questions</b><p class="mut">Log practice questions per subject and topic with accuracy. Each question earns 2 XP and counts toward a daily question goal.</p></div>
+  <div class="card"><b>📋 Mock Tests</b><p class="mut">Record score, accuracy, attempt rate, time used, rank and percentile. Charts show your trend against a target score. Each mock gives 25 XP.</p></div>
+  <div class="card"><b>📊 Analytics</b><p class="mut">Daily, weekly and time-of-day charts, subject split, cumulative study and written insights.</p></div>
+  <div class="card"><b>📔 Journal</b><p class="mut">Write daily reflections with a mood. See how mood relates to study. Each entry gives 5 XP.</p></div>
+ </div>
+ <div class="card"><b>🎮 Game rules</b>
+  <ul class="how">
+  <li><b>XP:</b> 1 minute of study = 1 XP, question = 2, to-do = 10, journal entry = 5, mock test = 25.</li>
+  <li><b>Levels:</b> 100 levels, and each level needs 50 more XP than the one before. Every subject also has its own levels (up to 50).</li>
+  <li><b>Streak:</b> a day counts only if you study at least <b>2 hours</b>. The streak is not your daily goal.</li>
+  <li><b>Combo:</b> your study and question XP is multiplied up to ×1.5, growing evenly over 21 days in a row.</li>
+  <li><b>Streak freeze:</b> earn one after 7 straight days of 2h+ (hold up to 2). It automatically covers one missed day.</li>
+  <li><b>Penalty:</b> a missed day with no freeze costs 200 XP and resets your streak. Missing again in a row costs 400, then 800, and so on. Studying 2h resets the penalty.</li>
+  <li><b>Bosses:</b> set a big goal (hours and questions, with an optional deadline). Your study damages it. Win before the deadline for bonus XP.</li>
+  <li><b>Achievements:</b> unlock badges for hours, streaks, questions, mocks and more. Each gives bonus XP.</li></ul></div>
+ <div class="card"><b>🔒 Your data</b>
+  <p class="mut">Everything is stored on this device only: in your browser, and in <code>data.json</code> if you run the local server. Nothing is sent online. Clearing browser data or switching browsers starts you from zero, so use <b>Backup</b> to export a JSON copy regularly.</p></div>
+ <div class="card"><b>💡 Tips</b>
+  <ul class="how"><li>Click the quote on the dashboard to see another one.</li><li>Pick a colour theme with the dots at the bottom of the sidebar, and use 🌓 for light or dark.</li><li>Fold sidebar groups by clicking their names.</li><li>Be honest: the tracker only helps if every minute is real.</li></ul></div>
+</section>
+
+<section id="p-ach" class="hide">
+ <div class="card"><b>Achievements</b><div class="mut" id="achSum"></div></div>
+ <div class="agrid" id="achGrid"></div>
+</section>
+
+<section id="p-boss" class="hide">
+ <div class="card"><b>Summon a boss</b><p class="mut">Pick a big goal (an exam, a chapter, a mock test). Every study minute (1 dmg) and question (2 dmg) in the chosen subject hurts it. Beat it before the deadline to win bonus XP (25% of its HP).</p>
+  <div class="row"><input id="bName" placeholder="Boss name (e.g. Physics Final)" style="flex:1;min-width:160px"><select id="bSub"></select></div>
+  <div class="row"><input type="number" id="bHrs" placeholder="Study hours" style="width:130px" min="0"><input type="number" id="bQn" placeholder="Questions" style="width:130px" min="0"><input type="date" id="bDue"><button class="btn" onclick="addBoss()">⚔ Summon</button></div></div>
+ <div id="bossList"></div>
+</section>
+
 <section id="p-sub" class="hide">
  <div class="card"><b>Subjects</b>
   <div class="row"><input id="subName" placeholder="Subject name"><input type="color" id="subCol" value="#4cc9f0"><button class="btn" onclick="addSub()">Add</button></div>
   <div id="subList"></div></div>
+ <div class="card"><b>Subject levels</b><div id="subLv"></div></div>
  <div class="card"><b>Your name</b>
   <div class="row"><input id="nameIn" placeholder="Your name" style="width:200px" onkeydown="if(event.key=='Enter')setName()"><button class="btn" onclick="setName()">Save</button></div></div>
  <div class="card"><b>Daily goal (minutes)</b>
@@ -282,7 +412,7 @@ nav button:not(.off){background:rgba(167,139,250,.12);border-bottom-color:var(--
  <button class="btn sec" onclick="exportMk()">⬇ Mock tests CSV</button>
  <label class="btn sec">⬆ Import JSON<input type="file" id="imp" accept=".json" class="hide" onchange="importData(this)"></label></div></div>
 </section>
-</main>
+</main></div></div>
 <script>
 const $=id=>document.getElementById(id);
 let state={subjects:[{id:'s1',name:'General',color:'#4cc9f0'}],sessions:[],todos:[],goal:120,notes:'',questions:[],qGoal:30,journal:[],mocks:[],mkTarget:70};
@@ -304,38 +434,51 @@ async function load(){
 function save(){localStorage.setItem('studyData',JSON.stringify(state));clearTimeout(saveT);
  saveT=setTimeout(()=>{if(hasServer)fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)})},300)}
 
-const pages=[['dash','Dashboard'],['timer','Timer'],['q','Questions'],['mk','Mock Tests'],['an','Analytics'],['todo','To-Do'],['sub','Subjects'],['j','Journal'],['notes','Notes'],['data','Backup']];
-function show(p){pages.forEach(x=>$('p-'+x[0]).classList.toggle('hide',x[0]!=p));
- [...$('nav').children].forEach((b,i)=>b.classList.toggle('off',pages[i][0]!=p));render()}
+const NAVG=[['Overview',[['dash','🏠','Dashboard'],['tut','📖','Tutorial']]],['Study',[['timer','⏱','Timer'],['todo','✅','To-Do'],['notes','📝','Notes']]],['Practice',[['q','✏','Questions'],['mk','📋','Mock Tests']]],['Insights',[['an','📊','Analytics'],['j','📔','Journal']]],['Game',[['ach','🏆','Achievements'],['boss','👹','Bosses']]],['Setup',[['sub','⚙','Subjects & Profile'],['data','💾','Backup']]]];
+const pages=NAVG.flatMap(g=>g[1]).map(p=>[p[0],p[1]+' '+p[2]]);
+function buildNav(){let cl=[];try{cl=JSON.parse(localStorage.getItem('navClosed')||'[]')}catch(e){}
+ $('nav').innerHTML=NAVG.map((g,gi)=>(gi?`<div class="ng" onclick="togGrp(${gi})">${g[0]}<i id="ar${gi}">${cl.includes(gi)?'▸':'▾'}</i></div>`:'')+
+  `<div class="gi${cl.includes(gi)?' hide':''}" id="gi${gi}">`+g[1].map(p=>`<button class="off" data-p="${p[0]}" onclick="show('${p[0]}')"><span>${p[1]}</span>${p[2]}</button>`).join('')+'</div>').join('')}
+function togGrp(i){const e=$('gi'+i),c=e.classList.toggle('hide');$('ar'+i).textContent=c?'▸':'▾';
+ let cl=[];try{cl=JSON.parse(localStorage.getItem('navClosed')||'[]')}catch(x){}cl=cl.filter(x=>x!=i);if(c)cl.push(i);localStorage.setItem('navClosed',JSON.stringify(cl))}
+function toggleSide(){$('side').classList.toggle('open');$('bk').classList.toggle('on')}
+function show(p){if(!pages.some(x=>x[0]==p))p='dash';pages.forEach(x=>$('p-'+x[0]).classList.toggle('hide',x[0]!=p));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('off',b.dataset.p!=p));
+ $('pgTitle').textContent=pages.find(x=>x[0]==p)[1];localStorage.setItem('lastPage',p);
+ $('side').classList.remove('open');$('bk').classList.remove('on');render();window.scrollTo(0,0)}
+function sideInfo(){const G=GAME,L=lvInfo(G.xp);
+ $('prof').innerHTML='<div class="pn">'+esc(state.name||'Student')+'</div><div class="mut">LVL '+L.lv+' · '+RANKS[L.lv-1]+'</div><div class="bar"><i style="width:'+(L.need?L.rem/L.need*100:100)+'%"></i></div><div class="mut">🔥 '+G.streak+'d · ⚡ ×'+G.multNow.toFixed(2)+' · ❄ '+G.freezes+'</div>';
+ $('topInfo').textContent='Today '+fmt(minsOn(dkey(new Date())))+' / '+fmt(state.goal)}
 function init(){
  state.questions=state.questions||[];state.qGoal=state.qGoal||30;state.journal=state.journal||[];state.mocks=state.mocks||[];state.mkTarget=state.mkTarget||70;
+ state.bosses=state.bosses||[];if(!state.gameStart){state.gameStart=dkey(new Date());save()}
  if(!state.nameAsked){const nm=prompt('Welcome! What should I call you?');state.name=(nm||'').trim();state.nameAsked=true;save()}
  $('nameIn').value=state.name||'';
  $('jDate').value=dkey(new Date());$('mkDate').value=dkey(new Date());$('mkTargetIn').value=state.mkTarget;
  $('qDate').value=dkey(new Date());$('qGoalIn').value=state.qGoal;
- $('nav').innerHTML=pages.map(p=>`<button class="off" onclick="show('${p[0]}')">${p[1]}</button>`).join('');
+ buildNav();document.body.dataset.theme=localStorage.getItem('theme')||'nebula';document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.t==document.body.dataset.theme));
  if(localStorage.getItem('light')=='1')document.body.classList.add('light');
  $('mDate').value=dkey(new Date());$('goalIn').value=state.goal;$('notes').value=state.notes||'';
- show('dash');tick();setInterval(tick,500)}
+ show(localStorage.getItem('lastPage')||'dash');tick();setInterval(tick,500);if(!state.tutDone)setTimeout(()=>showTour(0),500)}
 function toggleDark(){document.body.classList.toggle('light');localStorage.setItem('light',document.body.classList.contains('light')?'1':'0');render()}
 
 function fillSubs(){const o=state.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
  ['tSub','mSub','todoSub','qSub'].forEach(i=>{const v=$(i).value;$(i).innerHTML=o;if(v)$(i).value=v})}
 function minsOn(k){return state.sessions.filter(s=>s.date==k).reduce((a,s)=>a+s.min,0)}
-function render(){fillSubs();dash();questions();analytics();hero();journal();mock();sessions();renderTodos();subs()}
+function render(){GAME=game();fillSubs();dash();questions();analytics();hero();journal();mock();sessions();renderTodos();subs();gamePanels();checkEvents()}
 
 function dash(){
  const now=new Date(),tk=dkey(now);const t=minsOn(tk);
  let w=0;for(let i=0;i<7;i++){w+=minsOn(dkey(new Date(now-i*864e5)))}
  let st=0,i=t>0?0:1;while(minsOn(dkey(new Date(now-i*864e5)))>0){st++;i++}
  const all=state.sessions.reduce((a,s)=>a+s.min,0);
- $('sToday').textContent=fmt(t);$('sWeek').textContent=fmt(w);$('sStreak').textContent=st+' day'+(st==1?'':'s');$('sAll').textContent=fmt(all);
+ $('sToday').textContent=fmt(t);$('sWeek').textContent=fmt(w);$('sStreak').textContent=GAME.streak+' day'+(GAME.streak==1?'':'s');$('sStreak2').textContent='needs '+fmt(QUAL)+'+ per day';$('sAll').textContent=fmt(all);
  const pc=Math.min(100,t/state.goal*100);$('goalBar').style.width=pc+'%';$('goalTxt').textContent=`Goal: ${fmt(state.goal)} (${Math.round(pc)}%)`;
  // chart
  const c=$('chart');c.width=c.clientWidth;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
  const days=[...Array(7)].map((_,j)=>new Date(now-(6-j)*864e5));const vals=days.map(d=>minsOn(dkey(d)));
  const mx=Math.max(60,...vals),bw=c.width/7;const cs=getComputedStyle(document.body);
- days.forEach((d,j)=>{const h=vals[j]/mx*(c.height-40);g.fillStyle='#4cc9f0';g.fillRect(j*bw+bw*.2,c.height-25-h,bw*.6,h);
+ days.forEach((d,j)=>{const h=vals[j]/mx*(c.height-40);g.fillStyle=AC();g.fillRect(j*bw+bw*.2,c.height-25-h,bw*.6,h);
   g.fillStyle=cs.getPropertyValue('--mut');g.font='12px sans-serif';g.textAlign='center';
   g.fillText(d.toLocaleDateString(undefined,{weekday:'short'}),j*bw+bw/2,c.height-8);
   if(vals[j])g.fillText(fmt(vals[j]),j*bw+bw/2,c.height-30-h)});
@@ -344,7 +487,7 @@ function dash(){
  const first=new Date(now-111*864e5);const pad=(first.getDay()+6)%7;for(let p=0;p<pad;p++)hh+='<div style="background:transparent"></div>';
  for(let j=0;j<112;j++){const d=new Date(first.getTime()+j*864e5),m=minsOn(dkey(d));
   const a=m==0?0:Math.min(1,.25+m/state.goal*.75);
-  hh+=`<div title="${dkey(d)}: ${fmt(m)}" style="${m?`background:rgba(76,201,240,${a})`:''}"></div>`}
+  hh+=`<div title="${dkey(d)}: ${fmt(m)}" style="${m?`background:rgba(var(--acr),${a})`:''}"></div>`}
  $('heat').innerHTML=hh;
  // by subject
  const tot={};state.sessions.forEach(s=>tot[s.subject]=(tot[s.subject]||0)+s.min);
@@ -386,7 +529,7 @@ function tick(){greet();const e=elapsed(),c=T||cfg(),today=minsOn(dkey(new Date(
  $('tLbl').textContent=lbl+(T&&!T.since?' (paused)':'');
  $('tPct').textContent=Math.round(frac*100)+'%';
  const r=$('rfg');r.style.strokeDashoffset=615.75*(1-Math.min(1,frac));
- r.style.stroke=frac>=1?'#34d399':(c.brk?'#fbbf24':'#4cc9f0');
+ r.style.stroke=frac>=1?'#34d399':(c.brk?'#fbbf24':'var(--ac)');
  const r2=$('rin2');r2.style.opacity=c.cd&&!c.brk?1:0;r2.style.strokeDashoffset=527.8*(1-Math.min(1,dfrac));r2.style.stroke=dfrac>=1?'#34d399':'#f472b6';
  $('tToday').textContent='Today: '+fmt(dmin)+' / '+fmt(state.goal)+(c.cd&&!c.brk?'  (inner pink ring = daily goal)':'');
  document.title=T&&T.since?$('tDisp').textContent+' • Study':'My Study Tracker'}
@@ -417,7 +560,7 @@ function renderTodos(){const f=$('todoFilter').value,today=dkey(new Date());
 // subjects
 function addSub(){const n=$('subName').value.trim();if(!n)return;state.subjects.push({id:uid(),name:n,color:$('subCol').value});$('subName').value='';save();render()}
 function delSub(id){if(state.subjects.length<2||!confirm('Delete subject? Old sessions stay but show as deleted.'))return;state.subjects=state.subjects.filter(s=>s.id!=id);save();render()}
-function subs(){$('subList').innerHTML=state.subjects.map(s=>`<div class="item"><span class="tag" style="background:${s.color}">&nbsp;</span><span class="t">${esc(s.name)}</span><button class="btn sec" onclick="delSub('${s.id}')">✕</button></div>`).join('')}
+function subs(){subLevels();$('subList').innerHTML=state.subjects.map(s=>`<div class="item"><span class="tag" style="background:${s.color}">&nbsp;</span><span class="t">${esc(s.name)}</span><button class="btn sec" onclick="delSub('${s.id}')">✕</button></div>`).join('')}
 function qOn(k){return state.questions.filter(q=>q.date==k).reduce((a,q)=>a+q.count,0)}
 function addQ(){const n=+$('qCount').value;if(!n||n<=0)return;const c=$('qCorrect').value;
  state.questions.push({id:uid(),subject:$('qSub').value,date:$('qDate').value||dkey(new Date()),topic:$('qTopic').value,count:n,correct:c===''?null:Math.min(n,+c),note:$('qNote').value,ts:Date.now()});
@@ -443,7 +586,7 @@ function barChart(id,labels,vals,o={}){const c=$(id);if(!c||!c.clientWidth)retur
  g.font='11px sans-serif';g.lineWidth=1;g.strokeStyle=bd;g.fillStyle=mut;g.textAlign='right';
  for(let i=0;i<=4;i++){const y=T0+(H-B-T0)*(1-i/4);g.beginPath();g.moveTo(L,y);g.lineTo(W,y);g.stroke();g.fillText(f(mx*i/4),L-4,y+4)}
  g.textAlign='center';const step=Math.max(1,Math.ceil(n/Math.floor((W-L)/46)));
- vals.forEach((v,i)=>{const h=v/mx*(H-B-T0);g.fillStyle=(o.colors&&o.colors[i])||o.color||'#4cc9f0';g.fillRect(L+i*bw+bw*.15,H-B-h,bw*.7,h);
+ vals.forEach((v,i)=>{const h=v/mx*(H-B-T0);g.fillStyle=(o.colors&&o.colors[i])||o.color||AC();g.fillRect(L+i*bw+bw*.15,H-B-h,bw*.7,h);
   if(i%step==0){g.fillStyle=mut;g.fillText(labels[i],L+i*bw+bw/2,H-6)}});
  return{g,L,B,T0,bw,W,H}}
 function lineChart(id,labels,vals,color){const c=$(id);if(!c||!c.clientWidth)return;c.width=c.clientWidth;
@@ -493,7 +636,7 @@ function analytics(){if($('p-an').classList.contains('hide'))return;
  barChart('cHour',[...Array(24)].map((_,i)=>i%3==0?hr12(i).replace(' ',''):''),hrs,{fmt:axm,color:'#34d399',min:30});
  donut('cDonut',items);
  $('anLegend').innerHTML=items.map(x=>`<div class="item"><span class="tag" style="background:${x.color}">&nbsp;</span><span class="t">${esc(x.name)}</span><span class="mut">${fmt(x.v)} · ${Math.round(x.v/total*100)}%</span></div>`).join('')||'<p class="mut">No sessions in this range.</p>';
- let run=0;lineChart('cCum',lab,dm.map(v=>run+=v),'#4cc9f0');
+ let run=0;lineChart('cCum',lab,dm.map(v=>run+=v),AC());
  const accs=days.map(d=>{const l=state.questions.filter(q=>q.date==d);return l.some(q=>q.correct!=null)?parseInt(accOf(l)):null});
  const qc=barChart('cQ',lab,dq,{color:'#fbbf24',min:5});
  if(qc){const{g,L,B,T0,bw,H}=qc;g.strokeStyle='#e5484d';g.fillStyle='#e5484d';g.lineWidth=2;g.beginPath();let st=false;
@@ -511,7 +654,7 @@ function analytics(){if($('p-an').classList.contains('hide'))return;
  if(total)ins.push(`🔮 At this pace you'll study about ${fmt(total/R*30)} over the next 30 days.`);
  $('anInsights').innerHTML=ins.map(x=>`<div class="ins">${x}</div>`).join('')||'<p class="mut">Log some sessions to see insights.</p>'}
 const RANKS=['Recruit', 'Cadet', 'Ensign', 'Spacer', 'Scout', 'Rookie Pilot', 'Pilot', 'Navigator', 'Engineer', 'Technician', 'Lieutenant', 'Specialist', 'Operator', 'Analyst', 'Tactician', 'Strategist', 'Sentinel', 'Ranger', 'Vanguard', 'Commander', 'Senior Commander', 'Captain', 'Wing Captain', 'Star Captain', 'Commodore', 'Warden', 'Guardian', 'Pathfinder', 'Voyager', 'Explorer', 'Starfarer', 'Cosmonaut', 'Astronaut', 'Orbiter', 'Nebula Knight', 'Solar Knight', 'Void Walker', 'Quantum Mage', 'Cyber Sage', 'Astral Sage', 'Rear Admiral', 'Vice Admiral', 'Admiral', 'Fleet Admiral', 'Grand Admiral', 'Archon', 'Ascendant', 'Celestial', 'Titan', 'Legend'];
-function lvInfo(xp){let lv=1,need=500,rem=xp;while(lv<50&&rem>=need){rem-=need;lv++;need=500+50*(lv-1)}return{lv,rem,need:lv>=50?0:need}}
+function lvInfo(xp,max=100,base=500,step=50){let lv=1,need=base,rem=Math.max(0,xp);while(lv<max&&rem>=need){rem-=need;lv++;need=base+step*(lv-1)}return{lv,rem,need:lv>=max?0:need}}
 function greet(){const hr=new Date().getHours();
  $('hGreet').textContent=(hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening')+(state.name?', '+state.name:'')}
 function hero(){const now=new Date();greet();
@@ -519,10 +662,11 @@ function hero(){const now=new Date();greet();
  const t=minsOn(dkey(now)),q=qOn(dkey(now));
  $('rgSc').style.strokeDashoffset=263.9*(1-Math.min(1,t/state.goal));$('rgSt').textContent=fmt(t);
  $('rgQc').style.strokeDashoffset=263.9*(1-Math.min(1,q/(state.qGoal||30)));$('rgQt').textContent=q;
- const xp=Math.round(state.sessions.reduce((a,s)=>a+s.min,0)+state.questions.reduce((a,x)=>a+x.count*2,0)+state.todos.filter(x=>x.done).length*10+state.journal.length*5+state.mocks.length*25);
- const L=lvInfo(xp);$('hRank').textContent='LVL '+L.lv+' / 50 · '+RANKS[L.lv-1];
+ const G=GAME,xp=G.xp;
+ const L=lvInfo(xp);$('hRank').textContent='LVL '+L.lv+' / 100 · '+RANKS[L.lv-1];
  $('xpBar').style.width=(L.need?L.rem/L.need*100:100)+'%';
- $('xpTxt').textContent=(L.need?L.rem+' / '+L.need+' XP to LVL '+(L.lv+1):'MAX LEVEL reached')+' · '+xp+' XP total · 1 min = 1 XP, question = 2, task = 10, journal = 5, mock = 25'}
+ $('xpTxt').textContent=(L.need?L.rem+' / '+L.need+' XP to LVL '+(L.lv+1):'MAX LEVEL reached')+' · '+xp+' XP total · 1 min = 1 XP, question = 2, task = 10, journal = 5, mock = 25';
+ $('gStat').textContent='🔥 Streak '+G.streak+'d · ⚡ Combo ×'+G.multNow.toFixed(2)+' (max ×1.5) · ❄ Freezes '+G.freezes+'/'+MAXF}
 
 const PROMPTS=['What did I learn today that I did not know yesterday?','Which topic scared me the most today, and why?','What is one thing I will do differently tomorrow?','What distracted me today, and how can I reduce it?','What am I proud of this week?',"Explain today's hardest concept in my own words.",'What does my ideal study day look like?','Which mistakes did I repeat recently?'];
 const MOODE=['','😣','😟','😐','🙂','😄'],MOODC=['','#fb7185','#fb923c','#fbbf24','#86efac','#4cc9f0'];
@@ -602,7 +746,7 @@ function mock(){const all=state.mocks,keep=$('mkFilter').value||'all';
   ['Time used',p(avg(M.map(x=>x.tu))),'of allotted time'],['Best rank / %ile',(ranks.length?'#'+Math.min(...ranks):'-')+' / '+(pcts.length?Math.max(...pcts):'-'),'']];
  $('mkCards').innerHTML=cards.map(c=>`<div class="card"><div class="mut">${c[0]}</div><div class="big" style="font-size:22px">${c[1]}</div><div class="mut">${c[2]}</div></div>`).join('');
  const labs=L.map(m=>m.date.slice(5)+(L.length<9?' '+m.name.slice(0,8):'')),ma=sp.map((_,i)=>{const s=sp.slice(Math.max(0,i-2),i+1);return s.reduce((a,b)=>a+b,0)/s.length});
- multiLine('cMkScore',labs,[{name:'Score %',vals:sp,color:'#4cc9f0'},{name:'3-test average',vals:ma,color:'#a78bfa'},{name:'Target',vals:sp.map(()=>tgt),color:'#fbbf24',dash:true}]);
+ multiLine('cMkScore',labs,[{name:'Score %',vals:sp,color:AC()},{name:'3-test average',vals:ma,color:'#a78bfa'},{name:'Target',vals:sp.map(()=>tgt),color:'#fbbf24',dash:true}]);
  multiLine('cMkAcc',labs,[{name:'Accuracy',vals:M.map(x=>x.acc),color:'#34d399'},{name:'Attempt rate',vals:M.map(x=>x.att),color:'#fbbf24'}]);
  stackChart('cMkStack',labs,[{name:'Correct',vals:L.map(m=>m.c||0),color:'#34d399'},{name:'Wrong',vals:L.map(m=>m.w||0),color:'#fb7185'},{name:'Skipped',vals:L.map(m=>m.u||0),color:'#64748b'}]);
  const ins=[];
@@ -620,7 +764,7 @@ function mock(){const all=state.mocks,keep=$('mkFilter').value||'all';
  $('mkIns').innerHTML=ins.map(x=>`<div class="ins">${x}</div>`).join('')||'<p class="mut">Add mock tests to unlock insights.</p>';
  $('mkList').innerHTML=[...L].reverse().map(m=>{const x=mkM(m);return `<div class="item" style="align-items:flex-start"><details class="t"><summary><b>${esc(m.name)}</b> <span class="chip">${esc(m.series)}</span> <span class="mut">${m.date}</span> · <b>${m.score}/${m.total}</b> (${Math.round(x.sp)}%)${x.acc!=null?' · acc '+Math.round(x.acc)+'%':''}${m.rank!=null?' · rank '+m.rank:''}${m.pct!=null?' · '+m.pct+' %ile':''}</summary><div class="jtext">${m.c!=null||m.w!=null||m.u!=null?'Correct '+(m.c??'-')+' · Wrong '+(m.w??'-')+' · Skipped '+(m.u??'-')+(m.time!=null?' · Time '+m.time+'/'+(m.dur??'-')+' min':'')+'\n':''}${esc(m.note||'')}</div></details><button class="btn sec" onclick="delMock('${m.id}')">✕</button></div>`}).join('')||'<p class="mut">No tests yet.</p>'}
 function exportMk(){dl('mock-tests.csv','date,name,series,score,total,percent,correct,wrong,unattempted,time,duration,rank,percentile,note\n'+state.mocks.map(m=>[m.date,'"'+m.name.replace(/"/g,'""')+'"','"'+m.series.replace(/"/g,'""')+'"',m.score,m.total,Math.round(m.score/m.total*1000)/10,m.c??'',m.w??'',m.u??'',m.time??'',m.dur??'',m.rank??'',m.pct??'','"'+(m.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv')}
-function setName(){state.name=$('nameIn').value.trim();state.nameAsked=true;save();render()}
+function setName(){state.name=$('nameIn').value.trim();state.nameAsked=true;save();render();if(!state.tutDone&&state.name)showTour(0)}
 function setGoal(){state.goal=+$('goalIn').value||120;save();render()}
 
 // backup
@@ -628,5 +772,385 @@ function dl(name,txt,type){const a=document.createElement('a');a.href=URL.create
 function exportData(){dl('study-backup-'+dkey(new Date())+'.json',JSON.stringify(state,null,2),'application/json')}
 function exportCSV(){dl('sessions.csv','date,subject,minutes,note\n'+state.sessions.map(s=>[s.date,subOf(s.subject).name,s.min,'"'+(s.note||'').replace(/"/g,'""')+'"'].join(',')).join('\n'),'text/csv')}
 function importData(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.subjects)throw 0;state=d;save();location.reload()}catch(e){alert('Invalid file')}};r.readAsText(f)}
+// ===== GAME ENGINE =====
+RANKS.push(...["Starlord", "Nova Lord", "Pulsar Knight", "Quasar Knight", "Galactic Knight", "Cosmic Warden", "Stellar Warden", "Eclipse Warden", "Aether Walker", "Chrono Knight", "Time Weaver", "Reality Bender", "Dimension Walker", "Rift Master", "Warp Master", "Hyper Sage", "Omega Sage", "Arch Mage", "Grand Mage", "Mystic Overlord", "Plasma Lord", "Ion Lord", "Photon Lord", "Graviton Lord", "Singularity", "Event Horizon", "Black Hole", "Dark Matter", "Antimatter", "Supernova", "Hypernova", "Galaxy Lord", "Cluster Lord", "Cosmic Emperor", "Star Emperor", "Void Emperor", "Prime Sentinel", "Prime Archon", "Prime Titan", "Eternal Guardian", "Eternal Sage", "Eternal Titan", "Immortal", "Demigod", "Ascended", "Primordial", "Infinite", "Omniscient", "Transcendent", "Study God"]);
+let GAME={xp:0,streak:0,freezes:0,multNow:1,pen:[]};
+const QUAL=120,MAXF=2;
+const ACH=[
+['first','🚀','Boot Sequence','Log your first study session',25,s=>s.tm>0],
+['h10','⏱','Warm-Up','Study 10 hours in total',50,s=>s.tm>=600],
+['h50','📘','Dedicated','Study 50 hours in total',100,s=>s.tm>=3000],
+['h100','💯','Centurion','Study 100 hours in total',200,s=>s.tm>=6000],
+['h500','🏋','Grinder','Study 500 hours in total',500,s=>s.tm>=30000],
+['h1000','🏛','Thousand-Hour Club','Study 1000 hours in total',1000,s=>s.tm>=60000],
+['st3','🔥','On a Roll','Reach a 3-day streak',50,s=>s.best>=3],
+['st7','🔥','Week Warrior','Reach a 7-day streak',100,s=>s.best>=7],
+['st14','🔥','Fortnight Fighter','Reach a 14-day streak',200,s=>s.best>=14],
+['st21','⚡','Full Combo','Reach a 21-day streak (max combo)',300,s=>s.best>=21],
+['st30','🌙','Monthly Monster','Reach a 30-day streak',500,s=>s.best>=30],
+['st60','🌟','Unstoppable','Reach a 60-day streak',1000,s=>s.best>=60],
+['st100','👑','Centurion Streak','Reach a 100-day streak',2000,s=>s.best>=100],
+['d2','🌊','Deep Dive','Study 2+ hours in one day',25,s=>s.maxDay>=120],
+['d5','🏃','Marathon','Study 5+ hours in one day',100,s=>s.maxDay>=300],
+['d8','🦾','Ultra Marathon','Study 8+ hours in one day',250,s=>s.maxDay>=480],
+['q100','✏','Problem Solver','Solve 100 questions',50,s=>s.tq>=100],
+['q500','📝','Question Hunter','Solve 500 questions',150,s=>s.tq>=500],
+['q1000','🎯','Question Master','Solve 1,000 questions',300,s=>s.tq>=1000],
+['q5000','🧠','Question Legend','Solve 5,000 questions',1000,s=>s.tq>=5000],
+['qd50','⚡','Rapid Fire','Solve 50 questions in one day',75,s=>s.maxQ>=50],
+['qd100','🌪','Question Storm','Solve 100 questions in one day',200,s=>s.maxQ>=100],
+['acc90','🎖','Sharpshooter','90%+ accuracy over 100+ tracked questions',200,s=>s.qa>=100&&s.qc/s.qa>=.9],
+['m1','📋','First Contact','Log your first mock test',50,s=>s.mocks>=1],
+['m5','🛩','Test Pilot','Log 5 mock tests',100,s=>s.mocks>=5],
+['m10','🎓','Exam Veteran','Log 10 mock tests',250,s=>s.mocks>=10],
+['m80','🏅','High Scorer','Score 80%+ in a mock test',150,s=>s.bestMock>=80],
+['m90','🥇','Top Gun','Score 90%+ in a mock test',300,s=>s.bestMock>=90],
+['j1','📔','Dear Diary','Write a journal entry',10,s=>s.jr>=1],
+['j7','🪞','Reflective','Write 7 journal entries',75,s=>s.jr>=7],
+['j30','📚','Chronicler','Write 30 journal entries',250,s=>s.jr>=30],
+['t10','✅','Task Crusher','Complete 10 to-dos',50,s=>s.td>=10],
+['t50','🦍','Productivity Beast','Complete 50 to-dos',200,s=>s.td>=50],
+['b1','⚔','Boss Slayer','Defeat your first boss',150,s=>s.bosses>=1],
+['b5','🐉','Dragon Hunter','Defeat 5 bosses',500,s=>s.bosses>=5],
+['fz1','❄','Ice Shield','Earn a streak freeze',100,s=>s.earned>=1],
+['fz2','🧊','Saved by the Freeze','Have a streak freeze protect you',25,s=>s.used>=1],
+['early','🐦','Early Bird','Log a session before 6 AM',50,s=>s.early],
+['night','🦉','Night Owl','Log a session after 11 PM',50,s=>s.night],
+['l10','⭐','Level 10','Reach level 10',100,s=>s.lv>=10],
+['l25','🌠','Level 25','Reach level 25',250,s=>s.lv>=25],
+['l50','💫','Level 50','Reach level 50',500,s=>s.lv>=50],
+['l100','🏆','Level 100','Reach the max level 100',2000,s=>s.lv>=100],
+['sl10','🧩','Specialist','Reach level 10 in any subject',150,s=>s.subLv>=10],
+['sl25','🔮','Subject Master','Reach level 25 in any subject',500,s=>s.subLv>=25]
+].map(a=>({id:a[0],i:a[1],n:a[2],d:a[3],x:a[4],t:a[5]}));
+const achXp=()=>Object.keys(state.ach||{}).reduce((a,id)=>{const d=ACH.find(x=>x.id==id);return a+(d?d.x:0)},0);
+const bossHP=b=>Math.max(1,Math.round((b.hrs||0)*60+(b.qn||0)*2));
+function bossDmg(b){let d=0;const ok=(dt,sb)=>dt>=b.start&&(!b.due||dt<=b.due)&&(b.sub=='all'||sb==b.sub);
+ state.sessions.forEach(s=>{if(ok(s.date,s.subject))d+=s.min});state.questions.forEach(q=>{if(ok(q.date,q.subject))d+=q.count*2});return Math.round(d)}
+const bossReward=b=>Math.round(bossHP(b)*.25);
+function subXp(){const o={};state.sessions.forEach(s=>o[s.subject]=(o[s.subject]||0)+s.min);state.questions.forEach(q=>o[q.subject]=(o[q.subject]||0)+q.count*2);return o}
+const subL=xp=>lvInfo(Math.round(xp),50,200,25);
+
+function game(){
+ const today=dkey(new Date()),gs=state.gameStart||today;state.bosses=state.bosses||[];
+ const M={},Q={},E={},add=(o,k,v)=>o[k]=(o[k]||0)+v;
+ state.sessions.forEach(s=>add(M,s.date,s.min));state.questions.forEach(q=>add(Q,q.date,q.count));
+ state.journal.forEach(j=>add(E,j.date,5));state.mocks.forEach(m=>add(E,m.date,25));
+ const keys=[...Object.keys(M),...Object.keys(Q),...Object.keys(E)].filter(k=>k<=today).sort();
+ const g={xp:0,streak:0,best:0,freezes:0,earned:0,used:0,pen:[],lost:0,miss:0,multNow:1,M:M,Q:Q};
+ if(keys.length){const c=new Date(keys[0]+'T12:00:00');
+  for(;dkey(c)<=today;c.setDate(c.getDate()+1)){
+   const k=dkey(c),m=M[k]||0,act=k>=gs,isT=k==today;
+   const mult=act?1+.5*Math.min(21,g.streak)/21:1;if(isT)g.multNow=mult;
+   g.xp+=(m+(Q[k]||0)*2)*mult+(E[k]||0);
+   if(m>=QUAL){g.streak++;g.miss=0;g.best=Math.max(g.best,g.streak);
+    if(act&&g.streak%7==0&&g.freezes<MAXF){g.freezes++;g.earned++}}
+   else if(!isT){
+    if(act){if(g.freezes>0){g.freezes--;g.used++}
+     else{const p=200*Math.pow(2,g.miss);g.lost+=Math.min(p,g.xp);g.xp=Math.max(0,g.xp-p);g.miss++;g.streak=0;g.pen.push({d:k,p:p})}}
+    else g.streak=0}
+  }
+ }else g.multNow=1;
+ g.xp+=state.todos.filter(x=>x.done).length*10+achXp()+state.bosses.filter(b=>b.done).reduce((a,b)=>a+bossReward(b),0);
+ g.xp=Math.round(g.xp);g.nextPen=200*Math.pow(2,g.miss);return g}
+function stats(g){const sx=subXp();let maxS=0;Object.values(sx).forEach(v=>maxS=Math.max(maxS,subL(v).lv));
+ const rq=state.questions.filter(q=>q.correct!=null);
+ return{tm:state.sessions.reduce((a,s)=>a+s.min,0),tq:state.questions.reduce((a,q)=>a+q.count,0),
+ maxDay:Math.max(0,...Object.values(g.M)),maxQ:Math.max(0,...Object.values(g.Q)),
+ qa:rq.reduce((a,q)=>a+q.count,0),qc:rq.reduce((a,q)=>a+q.correct,0),mocks:state.mocks.length,
+ bestMock:Math.max(0,...state.mocks.map(m=>m.score/m.total*100)),jr:state.journal.length,td:state.todos.filter(x=>x.done).length,
+ bosses:state.bosses.filter(b=>b.done).length,best:g.best,earned:g.earned,used:g.used,
+ early:state.sessions.some(s=>s.ts&&new Date(s.ts).getHours()<6),night:state.sessions.some(s=>s.ts&&new Date(s.ts).getHours()>=23),
+ lv:lvInfo(g.xp).lv,subLv:maxS}}
+
+// ===== events / celebration =====
+let evq=[],evBusy=false;
+function checkEvents(){
+ const today=dkey(new Date());let first=!state.ach,changed=false;if(first){state.ach={};changed=true}
+ state.bosses.forEach(b=>{if(!b.done&&bossDmg(b)>=bossHP(b)){b.done=today;changed=true;
+  evq.push({k:'boss',icon:'⚔',title:'Boss defeated: '+b.name,text:'You crushed it! +'+bossReward(b)+' XP bonus'})}});
+ let g;for(let n=0;n<6;n++){g=game();const st=stats(g);let any=false;
+  ACH.forEach(a=>{if(!state.ach[a.id]&&a.t(st)){state.ach[a.id]=today;any=true;changed=true;
+   if(!first)evq.push({k:'ach',icon:a.i,title:'Achievement: '+a.n,text:a.d+' · +'+a.x+' XP'})}});
+  if(!any)break}
+ g=game();GAME=g;const L=lvInfo(g.xp).lv;
+ if(state.maxLv==null){state.maxLv=L;changed=true}
+ else if(L>state.maxLv){state.maxLv=L;changed=true;evq.push({k:'lvl',icon:'🏆',title:'LEVEL UP! Level '+L,text:'New rank: '+RANKS[L-1]})}
+ state.subMax=state.subMax||{};const sx=subXp();
+ state.subjects.forEach(s=>{const lv=subL(sx[s.id]||0).lv,old=state.subMax[s.id];
+  if(old==null){state.subMax[s.id]=lv;changed=true}
+  else if(lv>old){state.subMax[s.id]=lv;changed=true;evq.push({k:'slv',icon:'📈',title:s.name+' reached level '+lv,text:'Keep specialising!'})}});
+ if(state.frzSeen==null){state.frzSeen=g.earned;state.useSeen=g.used;state.penSeen=g.pen.length;changed=true}
+ else{
+  if(g.earned>state.frzSeen){state.frzSeen=g.earned;changed=true;evq.push({k:'frz',icon:'❄',title:'Streak freeze earned!',text:'7 straight days of 2h+ study. It auto-protects you if you miss a day.'})}
+  if(g.used>state.useSeen){state.useSeen=g.used;changed=true;evq.push({k:'use',icon:'🧊',title:'Streak freeze used',text:'A missed day was covered. Your streak is safe.'})}
+  if(g.pen.length>state.penSeen){const nw=g.pen.slice(state.penSeen);state.penSeen=g.pen.length;changed=true;
+   evq.push({k:'pen',icon:'💀',title:'Streak broken: -'+nw.reduce((a,x)=>a+x.p,0)+' XP',text:nw.length+' missed day(s) (2h+ needed per day). Penalties double for each consecutive miss.'})}}
+ if(changed){save();hero();gamePanels()}showEv()}
+function confetti(o){const cols=['#4cc9f0','#a78bfa','#f472b6','#fbbf24','#34d399','#fb7185'];
+ for(let i=0;i<70;i++){const s=document.createElement('span');s.className='cf';s.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%6]+';animation-duration:'+(2+Math.random()*2.5)+'s;animation-delay:'+Math.random()*.8+'s';o.appendChild(s)}}
+function sound(k){try{const a=new(window.AudioContext||window.webkitAudioContext)();
+ const nt=k=='pen'?[220,165]:k=='lvl'?[523,659,784,1047]:[659,784,988];
+ nt.forEach((f,i)=>{const o=a.createOscillator(),gn=a.createGain();o.frequency.value=f;o.type=k=='pen'?'sawtooth':'triangle';o.connect(gn);gn.connect(a.destination);
+  const t=a.currentTime+i*.14;gn.gain.setValueAtTime(.001,t);gn.gain.exponentialRampToValueAtTime(.15,t+.02);gn.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)})}catch(e){}}
+function showEv(){if(evBusy||!evq.length)return;evBusy=true;const e=evq.shift(),o=document.createElement('div');o.className='ov';
+ o.innerHTML='<div class="ovb '+e.k+'"><div class="ovi">'+e.icon+'</div><h2>'+esc(e.title)+'</h2><p class="mut">'+esc(e.text)+'</p><button class="btn">'+(evq.length?'Next ▶':'Continue')+'</button></div>';
+ if(e.k!='pen'&&e.k!='use')confetti(o);sound(e.k);
+ o.querySelector('button').onclick=()=>{o.remove();evBusy=false;showEv()};document.body.appendChild(o)}
+
+// ===== panels =====
+function gamePanels(){const G=GAME,t=minsOn(dkey(new Date())),pc=Math.min(100,t/QUAL*100);
+ let warn='';if(t<QUAL){warn=G.freezes>0?'❄ If you miss today, a streak freeze will protect your streak.':'⚠ Study '+fmt(QUAL-t)+' more today, or lose '+G.nextPen+' XP and your streak at midnight.'}
+ else warn='✅ Today qualifies for your streak.';
+ const act=state.bosses.filter(b=>!b.done&&!(b.due&&b.due<dkey(new Date()))).slice(0,3);
+ $('gCard').innerHTML='<b>⚡ Streak & combo</b><div class="mut" style="margin:6px 0">'+warn+'</div>'+
+  '<div class="mut">Streak day: '+fmt(t)+' / '+fmt(QUAL)+'</div><div class="bar"><i style="width:'+pc+'%"></i></div>'+
+  '<div class="mut" style="margin-top:6px">Combo ×'+G.multNow.toFixed(2)+' · '+Math.min(21,G.streak)+'/21 days to ×1.5 · ❄ '+G.freezes+'/'+MAXF+' freezes'+(G.freezes<MAXF?' · next freeze in '+(7-G.streak%7)+' day(s)':'')+'</div>'+
+  (act.length?'<div style="margin-top:8px"><b>⚔ Active bosses</b>'+act.map(b=>{const p=Math.min(100,bossDmg(b)/bossHP(b)*100);return '<div class="mut" style="margin-top:4px">'+esc(b.name)+' — '+Math.round(100-p)+'% HP left</div><div class="hpbar"><i style="width:'+(100-p)+'%"></i></div>'}).join('')+'</div>':'')}
+function subLevels(){const sx=subXp();$('subLv').innerHTML=state.subjects.map(s=>({s:s,x:sx[s.id]||0})).sort((a,b)=>b.x-a.x).map(o=>{const L=subL(o.x);
+ return '<div style="margin:8px 0"><div class="row"><span class="tag" style="background:'+o.s.color+'">&nbsp;</span><b style="flex:1">'+esc(o.s.name)+'</b><span>LVL '+L.lv+' / 50</span></div><div class="bar"><i style="width:'+(L.need?L.rem/L.need*100:100)+'%;background:'+o.s.color+'"></i></div><div class="mut">'+Math.round(o.x)+' XP'+(L.need?' · '+L.rem+' / '+L.need+' to next':' · MAX')+' (1 min = 1 XP, question = 2)</div></div>'}).join('')||'<p class="mut">Add a subject first.</p>'}
+function addBoss(){const n=$('bName').value.trim(),hr=+$('bHrs').value||0,qn=+$('bQn').value||0;
+ if(!n||hr*60+qn*2<=0){alert('Give the boss a name and some HP (study hours and/or questions).');return}
+ state.bosses.push({id:uid(),name:n,sub:$('bSub').value||'all',hrs:hr,qn:qn,start:dkey(new Date()),due:$('bDue').value||'',done:null});
+ $('bName').value='';$('bHrs').value='';$('bQn').value='';$('bDue').value='';save();render()}
+function delBoss(id){if(!confirm('Delete this boss? A defeated boss loses its XP reward.'))return;state.bosses=state.bosses.filter(b=>b.id!=id);save();render()}
+function bossPanel(){const keep=$('bSub').value||'all';$('bSub').innerHTML='<option value="all">All subjects</option>'+state.subjects.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join('');$('bSub').value=keep;
+ const today=dkey(new Date());
+ $('bossList').innerHTML=[...state.bosses].reverse().map(b=>{const hp=bossHP(b),d=Math.min(hp,bossDmg(b)),lost=!b.done&&b.due&&b.due<today,
+  sn=b.sub=='all'?'All subjects':subOf(b.sub).name,left=b.due?Math.ceil((new Date(b.due+'T12:00:00')-new Date())/864e5):null;
+  return '<div class="card bossc '+(b.done?'won':lost?'lost':'')+'"><div class="row"><b style="flex:1">'+(b.done?'🏆 ':lost?'💨 ':'👹 ')+esc(b.name)+'</b><button class="btn sec" onclick="delBoss(\''+b.id+'\')">✕</button></div>'+
+  '<div class="mut">'+esc(sn)+' · HP '+hp+' ('+(b.hrs||0)+'h + '+(b.qn||0)+' questions) · reward +'+bossReward(b)+' XP'+(b.due?' · deadline '+b.due+(b.done||lost?'':' ('+(left>=0?left+' day(s) left':'overdue')+')'):'')+'</div>'+
+  '<div class="hpbar"><i style="width:'+(100-d/hp*100)+'%"></i></div><div class="mut">'+(b.done?'Defeated on '+b.done:lost?'The boss escaped (deadline passed)':Math.round(hp-d)+' HP left · '+Math.round(d/hp*100)+'% damage dealt')+'</div></div>'}).join('')||'<p class="mut">No bosses yet. Summon one above.</p>'}
+function achPanel(){const un=ACH.filter(a=>state.ach&&state.ach[a.id]);
+ $('achSum').textContent=un.length+' / '+ACH.length+' unlocked · '+un.reduce((a,x)=>a+x.x,0)+' bonus XP earned';
+ $('achGrid').innerHTML=[...ACH].sort((a,b)=>(!!(state.ach&&state.ach[b.id]))-(!!(state.ach&&state.ach[a.id]))).map(a=>{const d=state.ach&&state.ach[a.id];
+  return '<div class="ach '+(d?'':'lock')+'"><div class="ai">'+(d?a.i:'🔒')+'</div><b>'+esc(a.n)+'</b><div class="mut">'+esc(a.d)+'</div><div class="mut">+'+a.x+' XP'+(d?' · '+d:'')+'</div></div>'}).join('')}
+const _gp=gamePanels;gamePanels=function(){_gp();bossPanel();achPanel();sideInfo();quoteShow()};
+
+const QUOTES=[["Track each minute of genuine study, and never cheat on yourself.", "Yash Bhosale"], ["Put the phone in another room and watch the hour double in value.", "STUDY.OS"], ["Consistency turns ordinary days into extraordinary results.", "STUDY.OS"], ["Log only the minutes you truly earned.", "STUDY.OS"], ["Treat every mock test as a dress rehearsal for the real thing.", "STUDY.OS"], ["A mistake understood is a mark earned later.", "STUDY.OS"], ["Rest is part of the plan. Burnout is not a strategy.", "STUDY.OS"], ["Start before you feel ready. Focus arrives after the first ten minutes.", "STUDY.OS"], ["A goal without a daily plan is just a wish.", "STUDY.OS"], ["Failing a mock test is data. Ignoring it is the real failure.", "STUDY.OS"], ["Your time is your syllabus: spend it deliberately.", "STUDY.OS"], ["Every question you solve today is one less surprise on exam day.", "STUDY.OS"], ["Believe you can improve, then prove it with effort.", "STUDY.OS"], ["Review today, thank yourself on exam morning.", "STUDY.OS"], ["Deep focus for sixty minutes beats scattered effort for three hours.", "STUDY.OS"], ["Study a little every day and the syllabus shrinks without drama.", "STUDY.OS"], ["You can fool a tracker, but never your results.", "STUDY.OS"], ["A mock score is a map, not a verdict.", "STUDY.OS"], ["Struggle is the feeling of your brain growing.", "STUDY.OS"], ["A rested mind remembers more than a tired one.", "STUDY.OS"], ["The hardest part is opening the book. After that, it flows.", "STUDY.OS"], ["Write your target down and look at it every morning.", "STUDY.OS"], ["Setbacks are the tuition fee for success.", "STUDY.OS"], ["An hour well planned saves three hours of panic.", "STUDY.OS"], ["Practice questions are the gym for your brain.", "STUDY.OS"], ["Your mindset is the first chapter you must study.", "STUDY.OS"], ["Revision turns knowing into remembering.", "STUDY.OS"], ["One tab, one topic, one clear goal.", "STUDY.OS"], ["The streak is built on boring days nobody applauds.", "STUDY.OS"], ["Honest effort is the only effort that pays back.", "STUDY.OS"], ["Analyse the paper more than you celebrate the score.", "STUDY.OS"], ["You do not fail when you get it wrong. You fail when you stop checking why.", "STUDY.OS"], ["Sleep is revision your brain does for free.", "STUDY.OS"], ["Begin with five minutes. You will usually keep going.", "STUDY.OS"], ["Dream big, schedule small, show up daily.", "STUDY.OS"], ["Bad days happen to every topper. They just show up the next day.", "STUDY.OS"], ["Plan tomorrow tonight and wake up with a direction.", "STUDY.OS"], ["Solve ten problems and the eleventh feels easy.", "STUDY.OS"], ["Comparison steals focus. Run your own race.", "STUDY.OS"], ["Read once, revise thrice.", "STUDY.OS"], ["It does not matter how slowly you go as long as you do not stop.", "Attributed to Confucius"], ["Your attention is the real syllabus. Guard it.", "STUDY.OS"], ["Show up when you are tired. That is where habits are forged.", "STUDY.OS"], ["Be the one person you never lie to: yourself.", "STUDY.OS"], ["Exams reward preparation, not panic.", "STUDY.OS"], ["Confusion is the doorway to understanding.", "STUDY.OS"], ["Take a real break: stretch, hydrate, breathe.", "STUDY.OS"], ["A rough start beats a perfect plan that never begins.", "STUDY.OS"], ["Break the big goal into hours, and the hours into minutes.", "STUDY.OS"], ["Fall seven times, revise eight.", "STUDY.OS"], ["Time is not found. It is made by saying no to distractions.", "STUDY.OS"], ["Repetition is the mother of speed and accuracy.", "STUDY.OS"], ["Talk to yourself like a coach, not a critic.", "STUDY.OS"], ["Spaced revision beats last-night cramming every time.", "STUDY.OS"], ["Focus is not about doing more. It is about letting go of the rest.", "STUDY.OS"], ["A small daily effort is stronger than a big occasional one.", "STUDY.OS"], ["A true hour is worth more than a fake day.", "STUDY.OS"], ["Practice under exam conditions so the real day feels familiar.", "STUDY.OS"], ["Every expert once got the same questions wrong.", "STUDY.OS"], ["You cannot pour from an empty cup, and you cannot study from an empty tank.", "STUDY.OS"], ["Today is a fresh page. Write something good on it.", "STUDY.OS"], ["Aim high, but plan for tomorrow's session first.", "STUDY.OS"], ["You are allowed to be tired. You are not allowed to quit.", "STUDY.OS"], ["Protect your study hours like important appointments.", "STUDY.OS"], ["Do not just read the solution. Try before you look.", "STUDY.OS"], ["Confidence is a record of promises you kept to yourself.", "STUDY.OS"], ["Summarise a chapter in five lines and watch it stick.", "STUDY.OS"], ["When your mind wanders, bring it back gently and keep going.", "STUDY.OS"], ["Do not wait for motivation. Build a routine that works without it.", "STUDY.OS"], ["Integrity shows when no one is checking the clock.", "STUDY.OS"], ["The paper only asks what you have already practised.", "STUDY.OS"], ["Be curious about errors, not ashamed of them.", "STUDY.OS"], ["Walk for ten minutes and come back sharper.", "STUDY.OS"], ["Do the first task now and let momentum take over.", "STUDY.OS"], ["Your goal is the destination. Your routine is the vehicle.", "STUDY.OS"], ["Hard days build the strongest streaks.", "STUDY.OS"], ["Use the small gaps: ten minutes of revision adds up.", "STUDY.OS"], ["Practice until the method feels like a reflex.", "STUDY.OS"], ["Do not compare your chapter one with someone else's chapter twenty.", "STUDY.OS"], ["Flashcards are tiny wins you can carry anywhere.", "STUDY.OS"], ["Silence the notifications before you open the book.", "STUDY.OS"], ["Two honest hours every day beat a heroic weekend.", "STUDY.OS"], ["Count the focused minutes, not the minutes you sat there.", "STUDY.OS"], ["Time management is a skill you can train like any other.", "STUDY.OS"], ["If it feels hard, you are probably learning.", "STUDY.OS"], ["Short breaks make long sessions possible.", "STUDY.OS"], ["Beginnings feel heavy, but they are the lightest part of the journey.", "STUDY.OS"], ["Know why you are studying and the how gets easier.", "STUDY.OS"], ["Keep going when it is boring, and when it gets hard.", "STUDY.OS"], ["Your phone can wait. Your goals cannot.", "STUDY.OS"], ["Hundreds of questions turn confusion into confidence.", "STUDY.OS"], ["Be patient with the process and ruthless with the excuses.", "STUDY.OS"], ["Revise the old while you learn the new.", "STUDY.OS"], ["Ten undistracted minutes teach more than an hour of half attention.", "STUDY.OS"], ["Habits decide the result long before the exam does.", "STUDY.OS"], ["Every false entry is a loan taken from your future self.", "STUDY.OS"], ["Skip, return, and score: master the order of attack.", "STUDY.OS"], ["Teach it to an imaginary friend and see what you actually know.", "STUDY.OS"], ["Eat well, sleep well, study well.", "STUDY.OS"], ["Do not wait for Monday. Start in this very minute.", "STUDY.OS"], ["Set a target you are proud to chase.", "STUDY.OS"], ["Resilience is studying again after a poor result.", "STUDY.OS"], ["Every minute tracked is a minute respected.", "STUDY.OS"], ["Track your accuracy and let it climb.", "STUDY.OS"], ["Think of yourself as someone who studies, and act like it.", "STUDY.OS"], ["A topic revised on day one, seven and thirty will not leave you.", "STUDY.OS"], ["Clear desk, clear head, clear plan.", "STUDY.OS"], ["The calendar rewards those who return, not those who rush.", "STUDY.OS"], ["Real progress needs real numbers.", "STUDY.OS"], ["Calm minds read questions more carefully.", "STUDY.OS"], ["A journey of a thousand miles begins with a single step.", "Lao Tzu"], ["Understanding beats memorising every time the question changes.", "STUDY.OS"], ["Protect your health: it is the engine behind your marks.", "STUDY.OS"], ["Action cures doubt faster than thinking does.", "STUDY.OS"], ["Small wins every day add up to a big victory.", "STUDY.OS"], ["The comeback always starts with one honest session.", "STUDY.OS"], ["Waiting for the perfect time costs you the available one.", "STUDY.OS"], ["One more question. One more page. One more level.", "STUDY.OS"], ["Rankings change. The habit of working never does.", "STUDY.OS"], ["Make your own notes and revise from them.", "STUDY.OS"], ["The first twenty minutes are the toll. After that, the road opens.", "STUDY.OS"], ["Every day you study is a vote for the person you want to become.", "STUDY.OS"], ["Cheating the log is cheating the dream.", "STUDY.OS"], ["The last week is for revision, not for new fears.", "STUDY.OS"], ["Write it down in your own words and it becomes yours.", "STUDY.OS"], ["Switching off properly makes switching on easier.", "STUDY.OS"], ["The best time to study was yesterday. The second best is now.", "STUDY.OS"], ["Track what matters and improve what you track.", "STUDY.OS"], ["Tough chapters do not last. Tough students do.", "STUDY.OS"], ["Do not manage the clock. Manage your choices.", "STUDY.OS"], ["The more you solve, the less you fear.", "STUDY.OS"], ["Your potential is bigger than your current score.", "STUDY.OS"], ["What you revise today you will not panic about tomorrow.", "STUDY.OS"], ["Do one thing fully, then move to the next.", "STUDY.OS"], ["Missing one day is a slip. Missing two is the start of a habit.", "STUDY.OS"], ["Study as if the exam can see every minute you skipped.", "STUDY.OS"], ["Sleep before the exam is worth more than one more chapter.", "STUDY.OS"], ["Ask why until the answer feels obvious.", "STUDY.OS"], ["A good night's sleep is the cheapest memory upgrade.", "STUDY.OS"], ["Every big result began as a small first step.", "STUDY.OS"], ["Your dream school or dream job is built one study session at a time.", "STUDY.OS"], ["Do not let one bad score write your whole story.", "STUDY.OS"], ["Time spent studying is never wasted, even on the slow days.", "STUDY.OS"], ["Mistakes in practice are cheap. Mistakes in the exam hall are expensive.", "STUDY.OS"], ["Replace \"I cannot\" with \"I cannot yet\".", "STUDY.OS"], ["Quick daily revision keeps the forgetting curve flat.", "STUDY.OS"], ["Distraction is a habit. So is concentration. Choose which to feed.", "STUDY.OS"], ["Protect the streak like it protects you.", "STUDY.OS"], ["Own your numbers, the good days and the bad ones.", "STUDY.OS"], ["Read the question twice before you answer it once.", "STUDY.OS"], ["Connect new ideas to old ones and they will stick.", "STUDY.OS"], ["Rest without guilt when you have worked without excuses.", "STUDY.OS"], ["Open the book. That is the entire first goal.", "STUDY.OS"], ["Make the goal clear and the effort daily.", "STUDY.OS"], ["Pressure turns effort into diamonds.", "STUDY.OS"], ["Prioritise what moves you closer, not what is just urgent.", "STUDY.OS"], ["Mix easy and hard problems to keep your mind sharp.", "STUDY.OS"], ["Strong foundations make fast learners.", "STUDY.OS"], ["A mind map today saves a headache later.", "STUDY.OS"], ["A timer is a promise: until it rings, only this matters.", "STUDY.OS"], ["Daily practice makes the difficult feel ordinary.", "STUDY.OS"], ["Honesty about weakness is the first step to strength.", "STUDY.OS"], ["Your mock test mistakes are tomorrow's marks.", "STUDY.OS"], ["The fastest way to learn is to try, check, and try again.", "STUDY.OS"], ["Water, sunlight and movement are study tools too.", "STUDY.OS"], ["Momentum is built one started task at a time.", "STUDY.OS"], ["Finish what you start, then raise the bar.", "STUDY.OS"], ["When it feels heavy, shrink the task, not the goal.", "STUDY.OS"], ["Spend your best hours on your hardest subjects.", "STUDY.OS"], ["Write the steps out. Shortcuts come after understanding.", "STUDY.OS"], ["Peace of mind comes from knowing you did the work.", "STUDY.OS"], ["Revisit your mistakes more than your successes.", "STUDY.OS"], ["Focus on the page in front of you, not the rank you want.", "STUDY.OS"], ["Progress is the sum of unremarkable days done properly.", "STUDY.OS"], ["If it was not focused, do not count it.", "STUDY.OS"], ["Accuracy first, speed second, and both will improve.", "STUDY.OS"], ["What you recall without looking is what you truly know.", "STUDY.OS"], ["Pace yourself. This is a marathon, not a sprint.", "STUDY.OS"], ["Courage is starting when you are not sure.", "STUDY.OS"], ["A clear target turns effort into direction.", "STUDY.OS"], ["Rejection of your last attempt does not decide your next one.", "STUDY.OS"], ["Schedule revision before you feel you need it.", "STUDY.OS"], ["Revisit problems you got wrong until you get them right.", "STUDY.OS"], ["Be the student who shows up on the boring days.", "STUDY.OS"], ["Short, frequent revision outperforms long, rare revision.", "STUDY.OS"], ["Good study sessions are built by what you refuse to check.", "STUDY.OS"], ["Keep the chain unbroken and let compounding do the heavy lifting.", "STUDY.OS"], ["Truth in your tracker, truth in your result.", "STUDY.OS"], ["Review every wrong answer until it stops being wrong.", "STUDY.OS"], ["Test yourself often. Re-reading only feels like learning.", "STUDY.OS"], ["Recovery days are where growth settles in.", "STUDY.OS"], ["Sit down, set the timer, and begin.", "STUDY.OS"], ["Every checked box is proof you are moving.", "STUDY.OS"], ["Stay stubborn about your goal and flexible about your method.", "STUDY.OS"], ["Build your day around your study blocks, not the other way around.", "STUDY.OS"], ["Questions solved are skills earned.", "STUDY.OS"], ["You are capable of more than your mood suggests.", "STUDY.OS"], ["Write the formula, say it, test it.", "STUDY.OS"], ["Treat every session like it is the only one that counts.", "STUDY.OS"], ["Routine is what remains when excitement fades.", "STUDY.OS"], ["We learn not for school, but for life.", "Seneca"], ["Do not chase a number. Chase the learning behind it.", "STUDY.OS"], ["Do not compare scores. Compare your own trend line.", "STUDY.OS"], ["Revisit a topic after a day, a week and a month, and it stays.", "STUDY.OS"], ["Do not trade your health for a few extra hours.", "STUDY.OS"], ["A messy start is still a start.", "STUDY.OS"], ["Name your goal, earn it daily.", "STUDY.OS"], ["You have survived every bad study day so far.", "STUDY.OS"], ["Minutes saved from scrolling become marks earned.", "STUDY.OS"], ["A daily question goal makes progress visible.", "STUDY.OS"], ["Growth is uncomfortable, and that is a good sign.", "STUDY.OS"], ["Revision is not repetition. It is retrieval.", "STUDY.OS"], ["Where attention goes, marks grow.", "STUDY.OS"], ["Same time, same place, same effort. That is the secret.", "STUDY.OS"], ["Fair effort, fair reward.", "STUDY.OS"], ["A bad mock now is a gift: it shows you where to work.", "STUDY.OS"], ["Explain the concept simply, or admit you need another pass.", "STUDY.OS"], ["Your brain consolidates what you learn while you rest.", "STUDY.OS"], ["Your future is made by what you begin today.", "STUDY.OS"], ["You are one consistent semester away from a different life.", "STUDY.OS"], ["If you slip, restart immediately. Do not wait for Monday.", "STUDY.OS"], ["Time you invest now pays interest on exam day.", "STUDY.OS"], ["Solving with a timer builds exam pace.", "STUDY.OS"], ["Gratitude for the chance to learn makes the work lighter.", "STUDY.OS"], ["Close the book and recall what you can.", "STUDY.OS"], ["Start the timer, silence the noise, begin the work.", "STUDY.OS"], ["Do not break the chain. Add one more link today.", "STUDY.OS"], ["The cleanest score is the one you earned.", "STUDY.OS"], ["Exam day is just another practice session with higher stakes.", "STUDY.OS"], ["Notes are for thinking, not decorating.", "STUDY.OS"], ["Take the break, then return with purpose.", "STUDY.OS"], ["You do not need to see the whole staircase. Take the first step.", "STUDY.OS"], ["Keep your eyes on the goal and your hands on the work.", "STUDY.OS"], ["The only real defeat is stopping.", "STUDY.OS"], ["Be generous with focus and strict with distractions.", "STUDY.OS"], ["Keep a notebook of tricky questions and conquer them one by one.", "STUDY.OS"], ["Believe in the version of you who finishes.", "STUDY.OS"], ["Review your notes before you sleep and wake up wiser.", "STUDY.OS"], ["Mental clutter is the quiet enemy of memory.", "STUDY.OS"], ["Winners are made in the daily minutes nobody sees.", "STUDY.OS"], ["Self-respect is built by keeping small promises.", "STUDY.OS"], ["Know your weak topics well enough to name them.", "STUDY.OS"], ["A good question teaches more than a quick answer.", "STUDY.OS"], ["Overwork is not dedication. Smart work is.", "STUDY.OS"], ["Begin where you are, with what you have.", "STUDY.OS"], ["Ambition without action is only daydreaming.", "STUDY.OS"], ["Pain of discipline is smaller than the pain of regret.", "STUDY.OS"], ["Fifteen honest minutes beat an hour of pretending.", "STUDY.OS"], ["Your accuracy tells you what to revise next.", "STUDY.OS"], ["Progress is quiet. Check the numbers, not the noise.", "STUDY.OS"], ["Every revision pass makes the topic a little smaller.", "STUDY.OS"], ["Be fully here for the next ninety minutes.", "STUDY.OS"], ["Lay one brick every day and soon you will have a wall.", "STUDY.OS"], ["No shortcuts: the exam hall does not accept excuses.", "STUDY.OS"], ["Confidence comes from preparation, not from hope.", "STUDY.OS"], ["Doubt is a signal to dig deeper, not to quit.", "STUDY.OS"], ["Be kind to yourself on the heavy days.", "STUDY.OS"], ["Procrastination ends the second you begin.", "STUDY.OS"], ["Today's plan is tomorrow's progress report.", "STUDY.OS"], ["Grit is the quiet decision to continue.", "STUDY.OS"], ["Make a plan, set a timer, honour both.", "STUDY.OS"], ["Quality practice means thinking, not just completing.", "STUDY.OS"], ["Stay humble enough to learn and bold enough to try.", "STUDY.OS"], ["Keep an error log and revise it weekly.", "STUDY.OS"], ["Focus now, relax later, and enjoy both.", "STUDY.OS"], ["The best study plan is the one you actually follow tomorrow.", "STUDY.OS"], ["Your data is only useful if it is honest.", "STUDY.OS"], ["Walk in with a plan, not just a pen.", "STUDY.OS"], ["The curious student never runs out of motivation.", "STUDY.OS"], ["Fresh air is a quiet study partner.", "STUDY.OS"], ["Ten pages today are better than a hundred tomorrow.", "STUDY.OS"], ["Reward yourself for milestones, not just for the finish line.", "STUDY.OS"], ["A tough day is still a day closer to the goal.", "STUDY.OS"], ["Plan the work, then work the plan.", "STUDY.OS"], ["Good questions find your gaps before the exam does.", "STUDY.OS"], ["Your effort today is a gift to your future self.", "STUDY.OS"], ["Do a quick revision before starting new material.", "STUDY.OS"], ["Quiet effort compounds louder than any burst of motivation.", "STUDY.OS"], ["Make studying as automatic as brushing your teeth.", "STUDY.OS"], ["Be proud of a small true number over a big false one.", "STUDY.OS"], ["Take the paper one question at a time.", "STUDY.OS"], ["Learn the logic and the facts will follow.", "STUDY.OS"], ["Balance keeps you in the race for longer.", "STUDY.OS"], ["Start small, finish strong.", "STUDY.OS"], ["A bigger why makes every how bearable.", "STUDY.OS"], ["Stumble forward and you are still moving.", "STUDY.OS"], ["The clock rewards those who start early.", "STUDY.OS"], ["A thousand questions later, the paper looks friendly.", "STUDY.OS"], ["Discipline is choosing what you want most over what you want now.", "STUDY.OS"], ["Revision is where hard work becomes permanent.", "STUDY.OS"], ["While we teach, we learn.", "Seneca"], ["Single-tasking is a superpower in a distracted world.", "STUDY.OS"], ["You do not rise to your goals. You fall to your habits.", "STUDY.OS"], ["Discipline is doing it right when nobody applauds.", "STUDY.OS"], ["The exam cannot rattle someone who has rehearsed it twenty times.", "STUDY.OS"], ["Each wrong answer is a free lesson. Collect them.", "STUDY.OS"], ["Breathe slowly: it is the fastest way to calm a racing mind.", "STUDY.OS"], ["The version of you who started is already ahead of the one who waited.", "STUDY.OS"], ["Set the goal, then shrink it into today's task.", "STUDY.OS"], ["Today is hard. Tomorrow will thank you for finishing it.", "STUDY.OS"], ["No one gets extra hours. Everyone gets the same twenty-four.", "STUDY.OS"], ["Practice daily, and talent becomes optional.", "STUDY.OS"], ["Be proud of how far you have come, not only how far there is to go.", "STUDY.OS"], ["Trust the process: revise, test, repair.", "STUDY.OS"], ["Pick the hardest topic first, while your mind is fresh.", "STUDY.OS"], ["A calm daily routine beats a frantic last-minute plan.", "STUDY.OS"], ["Your word to yourself is the one you cannot afford to break.", "STUDY.OS"], ["A strong revision beats a rushed new topic every time.", "STUDY.OS"], ["Practice makes the pattern visible.", "STUDY.OS"], ["A short nap can save a long afternoon.", "STUDY.OS"], ["Do the next right thing and nothing more.", "STUDY.OS"], ["Think long term, act today.", "STUDY.OS"], ["Strong students are made, not born.", "STUDY.OS"], ["Use today well and tomorrow gets easier.", "STUDY.OS"], ["Solve it, check it, learn it, repeat it.", "STUDY.OS"], ["You are building a mind, one session at a time.", "STUDY.OS"], ["Teach the chapter out loud and find the gaps.", "STUDY.OS"], ["Your best work happens when nothing else is competing for you.", "STUDY.OS"], ["Today's effort is tomorrow's confidence.", "STUDY.OS"], ["Real learning leaves no room for pretending.", "STUDY.OS"], ["Do the easy marks first and the hard ones will feel smaller.", "STUDY.OS"], ["Slow learning is still learning. Fast forgetting is not.", "STUDY.OS"], ["Rest hard, study hard, repeat.", "STUDY.OS"], ["Make it easy to begin: book open, water ready, phone away.", "STUDY.OS"], ["Let your goal be louder than your excuses.", "STUDY.OS"], ["Turn your frustration into one more focused hour.", "STUDY.OS"], ["Time flies, so decide where it lands.", "STUDY.OS"], ["Challenge yourself with the hard ones. Easy ones will follow.", "STUDY.OS"], ["Make yourself proud before you make anyone else proud.", "STUDY.OS"], ["Return to the basics often. Experts do.", "STUDY.OS"], ["A focused hour leaves you proud. A distracted one leaves you tired.", "STUDY.OS"], ["Slow and steady still arrives before fast and inconsistent.", "STUDY.OS"], ["Say what you studied. Study what you said.", "STUDY.OS"], ["One mock a week is a quiet advantage.", "STUDY.OS"], ["You are not behind. You are exactly where your last effort left you.", "STUDY.OS"], ["Your best self shows up well fed and well rested.", "STUDY.OS"], ["Today's first step is tomorrow's habit.", "STUDY.OS"], ["Pick a direction and keep moving.", "STUDY.OS"], ["You are stronger than the topic that is scaring you.", "STUDY.OS"], ["Every hour is a choice between now and later.", "STUDY.OS"], ["Every solved problem adds a brick to your confidence.", "STUDY.OS"], ["Small hours, honestly spent, build big results.", "STUDY.OS"], ["Do not just highlight. Quiz yourself.", "STUDY.OS"], ["Close the door on distractions and open the door to progress.", "STUDY.OS"], ["Be reliable to yourself first.", "STUDY.OS"], ["Hold yourself to the standard you would respect in others.", "STUDY.OS"], ["Your target score is built from daily minutes, not last-night miracles.", "STUDY.OS"], ["Today's confusion is next week's strength.", "STUDY.OS"], ["Treat sleep as part of the syllabus.", "STUDY.OS"], ["It only feels impossible until you start.", "STUDY.OS"], ["Your ambition deserves your daily effort.", "STUDY.OS"], ["Keep your head up and your pen moving.", "STUDY.OS"], ["Budget your time like your future depends on it.", "STUDY.OS"], ["Do it until you cannot get it wrong.", "STUDY.OS"], ["You do not need a perfect day. You need a real one.", "STUDY.OS"], ["A well-planned revision timetable is an exam-day gift.", "STUDY.OS"], ["Concentration grows like muscle: a little more each day.", "STUDY.OS"], ["Keep going: the compounding starts when you least feel it.", "STUDY.OS"], ["An honest bad day teaches more than a dishonest good one.", "STUDY.OS"], ["Past papers are the closest thing to a crystal ball.", "STUDY.OS"], ["Learn like you will need it in ten years.", "STUDY.OS"], ["Sustainable effort wins over exhausted effort.", "STUDY.OS"], ["Make a start and let the work teach you the rest.", "STUDY.OS"], ["Chase progress, and success will catch up.", "STUDY.OS"], ["Persistence outlasts talent when talent gets lazy.", "STUDY.OS"]];
+let qOff=0;
+const AC=()=>(getComputedStyle(document.body).getPropertyValue('--ac')||'').trim()||'#4cc9f0';
+function dayNum(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function qBase(){const g=state.gameStart;if(!g)return 0;const p=g.split('-');return Math.max(0,dayNum()-Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5))}
+function quoteShow(){const q=QUOTES[(qBase()+qOff)%QUOTES.length];$('hQ').textContent='“'+q[0]+'”';$('hQa').textContent=' — '+q[1]}
+function nextQ(){qOff++;quoteShow()}
+function setTheme(t){document.body.dataset.theme=t;localStorage.setItem('theme',t);document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.t==t));render()}
+const TOUR=[
+['👋','Welcome','This is STUDY.OS, your personal study command centre. It tracks honest study time, questions and mock tests, and rewards consistency with XP, ranks and badges. This 1-minute tour covers the basics.'],
+['⏱','Track your study','Open the Timer, pick a subject and start. Press Stop to save the session. Only saved time counts. You can also log a past session manually on the same page.'],
+['✏','Practice and mocks','Log solved questions (with correct answers) in Questions, and your full tests in Mock Tests. You get accuracy, trends, target lines and insights automatically.'],
+['🔥','The 2-hour streak rule','A streak day needs at least 2 hours of study. Keep it going and your combo multiplier climbs from ×1.0 to ×1.5 over 21 days.'],
+['❄','Freezes and penalties','Study 2h+ for 7 days in a row to earn a streak freeze (hold up to 2). It covers one missed day. With no freeze, a miss costs 200 XP, then 400, 800 and so on for each day in a row.'],
+['👹','Bosses, levels, badges','Summon a boss for a big goal and damage it by studying. Level up 100 levels overall plus each subject, and unlock 45 achievements for bonus XP.'],
+['🔒','Your data stays with you','Everything is saved on this device only. Export a backup from the Backup tab now and then. You can reopen this guide any time from the Tutorial tab.'],
+['🚀','Ready?','“Track each minute of genuine study, and never cheat on yourself.” — Yash Bhosale']];
+let tourI=0;
+function showTour(i){tourI=i;let o=$('tour');if(!o){o=document.createElement('div');o.id='tour';o.className='ov';document.body.appendChild(o)}
+ const s=TOUR[i],last=i==TOUR.length-1,title=i==0&&state.name?'Welcome, '+state.name+'!':s[1];
+ o.innerHTML='<div class="ovb tour"><div class="ovi">'+s[0]+'</div><h2>'+esc(title)+'</h2><p class="mut" style="font-size:14px;line-height:1.6">'+esc(s[2])+'</p><div class="dots">'+TOUR.map((_,k)=>'<i class="'+(k==i?'on':'')+'"></i>').join('')+'</div><div class="row" style="justify-content:center">'+(i?'<button class="btn sec" onclick="showTour('+(i-1)+')">◀ Back</button>':'')+(last?'':'<button class="btn sec" onclick="endTour()">Skip</button>')+'<button class="btn" onclick="'+(last?'endTour()':'showTour('+(i+1)+')')+'">'+(last?'Start studying':'Next ▶')+'</button></div></div>'}
+function endTour(){const o=$('tour');if(o)o.remove();if(!state.tutDone){state.tutDone=true;save()}}
+
 load();
+</script><!-- ===== STUDY.OS Focus Sounds add-on: paste this whole block just before </body> in index.html ===== -->
+<style>
+input[type=range]{accent-color:var(--ac);padding:0;border:0;background:transparent;box-shadow:none}
+</style>
+<script>
+(function(){
+const SND=Object.assign({sfx:true,sv:.6,ui:false,av:.7,sleep:0,auto:false,mix:{},last:[]},(()=>{try{return JSON.parse(localStorage.getItem('snd')||'{}')}catch(e){return{}}})());
+const saveSnd=()=>localStorage.setItem('snd',JSON.stringify(SND));
+let AX=null,MG=null;const AMB={},NB={};
+function ax(){if(!AX)AX=new(window.AudioContext||window.webkitAudioContext)();if(AX.state=='suspended')AX.resume();return AX}
+function tone(f,t0,d,type,vol,f2){const a=ax(),n=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);
+ g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol*SND.sv),n+.015);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d+.05)}
+const arp=(fs,gap,d,type,v)=>fs.forEach((f,i)=>tone(f,i*gap,d,type,v));
+const SFX={tick:()=>tone(900,0,.04,'square',.1),start:()=>{tone(523,0,.12,'triangle',.3);tone(784,.1,.22,'triangle',.3)},pause:()=>{tone(659,0,.12,'triangle',.25);tone(440,.1,.22,'triangle',.25)},
+ save:()=>arp([523,659,784,1047],.09,.28,'sine',.3),pop:()=>tone(500,0,.14,'sine',.4,1000),blip:()=>tone(700,0,.09,'square',.13,950),chime:()=>arp([880,1175,1568],.16,.55,'sine',.3),
+ warn:()=>tone(1000,0,.06,'square',.15),summon:()=>{tone(110,0,.5,'sawtooth',.22,70);tone(165,.15,.5,'sawtooth',.18,90)},levelup:()=>arp([523,659,784,1047,1319],.12,.4,'triangle',.3),
+ ach:()=>arp([659,784,988,1319],.1,.32,'triangle',.28),boss:()=>{arp([392,523,659,784],.12,.4,'sawtooth',.16);tone(1047,.5,.8,'triangle',.28)},freeze:()=>arp([1568,1319,1760,2093],.07,.4,'sine',.2),
+ pen:()=>{tone(220,0,.3,'sawtooth',.22,110);tone(165,.25,.55,'sawtooth',.22,80)}};
+function sfx(n,force){try{if(!force&&(!SND.sfx||(n=='tick'&&!SND.ui)))return;(SFX[n]||(()=>{}))()}catch(e){}}
+window.beep=function(){sfx('chime')};
+window.sound=function(k){sfx({lvl:'levelup',ach:'ach',slv:'ach',boss:'boss',frz:'freeze',use:'freeze',pen:'pen'}[k]||'ach')};
+
+function nsrc(a,t){const s=a.createBufferSource();if(!NB[t]){const n=a.sampleRate*4,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0,b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;
+   if(t=='white')d[i]=w;
+   else if(t=='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+   else{l=(l+.02*w)/1.02;d[i]=l*3.5}}
+  NB[t]=b}
+ s.buffer=NB[t];s.loop=true;s.start(0,Math.random()*3);return s}
+const flt=(a,t,f,q)=>{const x=a.createBiquadFilter();x.type=t;x.frequency.value=f;if(q)x.Q.value=q;return x};
+const gn=(a,v)=>{const g=a.createGain();g.gain.value=v;return g};
+function lfo(a,f,depth,target){const o=a.createOscillator(),g=gn(a,depth);o.frequency.value=f;o.connect(g);g.connect(target);o.start();return o}
+const stopS=(s,ms)=>setTimeout(()=>{try{s.stop()}catch(e){}},ms);
+const CH=[
+{id:'rain',i:'🌧',n:'Rain',d:'Steady rainfall',mk:(a,o)=>{const s=nsrc(a,'white'),h=flt(a,'highpass',800),l=flt(a,'lowpass',8000),g=gn(a,.45);s.connect(h);h.connect(l);l.connect(g);g.connect(o);
+  const r=nsrc(a,'brown'),rl=flt(a,'lowpass',400),rg=gn(a,.5);r.connect(rl);rl.connect(rg);rg.connect(o);return[s,r]}},
+{id:'thunder',i:'⛈',n:'Distant thunder',d:'Slow rumbles. Pairs with rain',mk:(a,o)=>{let on=true,t;const go=()=>{t=setTimeout(()=>{if(!on)return;const s=nsrc(a,'brown'),l=flt(a,'lowpass',160+Math.random()*120),g=gn(a,0),n=a.currentTime;
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(1.8,n+.4+Math.random()*.4);g.gain.exponentialRampToValueAtTime(.001,n+4.5);s.connect(l);l.connect(g);g.connect(o);stopS(s,5000);go()},6000+Math.random()*18000)};go();return[{stop(){on=false;clearTimeout(t)}}]}},
+{id:'ocean',i:'🌊',n:'Ocean waves',d:'Slow rolling surf',mk:(a,o)=>{const s=nsrc(a,'brown'),l=flt(a,'lowpass',900),g=gn(a,.5);s.connect(l);l.connect(g);g.connect(o);return[s,lfo(a,.09,.4,g.gain)]}},
+{id:'wind',i:'🍃',n:'Wind',d:'Soft moving air',mk:(a,o)=>{const s=nsrc(a,'pink'),b=flt(a,'bandpass',450,1),g=gn(a,1.4);s.connect(b);b.connect(g);g.connect(o);return[s,lfo(a,.13,280,b.frequency),lfo(a,.31,120,b.frequency)]}},
+{id:'fire',i:'🔥',n:'Crackling fire',d:'Warm hearth with pops',mk:(a,o)=>{const s=nsrc(a,'brown'),l=flt(a,'lowpass',500),g=gn(a,.6);s.connect(l);l.connect(g);g.connect(o);let on=true,t;
+  const pop=()=>{if(!on)return;const w=nsrc(a,'white'),h=flt(a,'highpass',1200+Math.random()*2500),pg=gn(a,0),n=a.currentTime;pg.gain.setValueAtTime(.15+Math.random()*.5,n);pg.gain.exponentialRampToValueAtTime(.001,n+.05+Math.random()*.06);
+   w.connect(h);h.connect(pg);pg.connect(o);stopS(w,300);t=setTimeout(pop,40+Math.random()*350)};pop();return[s,{stop(){on=false;clearTimeout(t)}}]}},
+{id:'night',i:'🌙',n:'Night crickets',d:'Calm summer night',mk:(a,o)=>{const st=[];[[4200,32,.6],[4600,29,.45]].forEach(([f,r,sl])=>{const os=a.createOscillator(),am=gn(a,.05),bu=gn(a,.5);os.frequency.value=f;os.connect(am);am.connect(bu);bu.connect(o);os.start();st.push(os,lfo(a,r,.05,am.gain),lfo(a,sl,.5,bu.gain))});
+  const p=nsrc(a,'pink'),pg=gn(a,.05);p.connect(pg);pg.connect(o);st.push(p);return st}},
+{id:'clock',i:'🕰',n:'Ticking clock',d:'Steady tick-tock',mk:(a,o)=>{let k=0;const t=setInterval(()=>{const n=a.currentTime,s=nsrc(a,'white'),b=flt(a,'bandpass',k++%2?1800:1400,3),g=gn(a,0);g.gain.setValueAtTime(1,n);g.gain.exponentialRampToValueAtTime(.001,n+.05);s.connect(b);b.connect(g);g.connect(o);stopS(s,200)},1000);return[{stop(){clearInterval(t)}}]}},
+{id:'space',i:'🪐',n:'Deep space hum',d:'Low calm drone',mk:(a,o)=>{const g=gn(a,.5),l=flt(a,'lowpass',320),st=[];[[55,'sine',.5],[55.6,'sine',.4],[110.3,'triangle',.18],[82.4,'sine',.2]].forEach(([f,t,v])=>{const os=a.createOscillator(),gg=gn(a,v);os.type=t;os.frequency.value=f;os.connect(gg);gg.connect(l);os.start();st.push(os)});l.connect(g);g.connect(o);st.push(lfo(a,.06,.25,g.gain));return st}},
+{id:'brown',i:'🟤',n:'Brown noise',d:'Deep, warm rumble',mk:(a,o)=>{const s=nsrc(a,'brown'),g=gn(a,.9);s.connect(g);g.connect(o);return[s]}},
+{id:'pink',i:'🌸',n:'Pink noise',d:'Balanced, soft hiss',mk:(a,o)=>{const s=nsrc(a,'pink'),g=gn(a,.8);s.connect(g);g.connect(o);return[s]}},
+{id:'white',i:'⚪',n:'White noise',d:'Bright, even static',mk:(a,o)=>{const s=nsrc(a,'white'),g=gn(a,.25);s.connect(g);g.connect(o);return[s]}},
+{id:'ba',i:'🧠',n:'Binaural 10 Hz Alpha',d:'Calm focus. Headphones needed',bb:10},
+{id:'bt',i:'🧠',n:'Binaural 6 Hz Theta',d:'Deep, relaxed. Headphones needed',bb:6},
+{id:'bb',i:'🧠',n:'Binaural 16 Hz Beta',d:'Alert thinking. Headphones needed',bb:16}];
+CH.forEach(c=>{if(c.bb)c.mk=(a,o)=>{const m=a.createChannelMerger(2),o1=a.createOscillator(),o2=a.createOscillator(),g1=gn(a,.35),g2=gn(a,.35);o1.frequency.value=200;o2.frequency.value=200+c.bb;o1.connect(g1);o2.connect(g2);g1.connect(m,0,0);g2.connect(m,0,1);m.connect(o);o1.start();o2.start();return[o1,o2]}});
+const PRE={'🎯 Deep Focus':{brown:.6,rain:.25},'📚 Rainy Library':{rain:.6,thunder:.25,clock:.15},'🌊 Ocean Calm':{ocean:.6,wind:.2},'🌙 Night Study':{night:.5,fire:.3,space:.2},'🔥 Cozy Fire':{fire:.6,rain:.3},'📝 Exam Mode':{pink:.4,clock:.2}};
+let sleepT=null,sleepAt=0;
+function armSleep(){clearTimeout(sleepT);sleepAt=0;if(SND.sleep&&Object.keys(AMB).length){sleepAt=Date.now()+SND.sleep*6e4;sleepT=setTimeout(()=>{ambStopAll();sndPanel()},SND.sleep*6e4)}}
+function chOn(id){const c=CH.find(x=>x.id==id);if(!c||AMB[id])return;const a=ax();if(!MG){MG=a.createGain();MG.gain.value=SND.av;MG.connect(a.destination)}
+ const g=a.createGain();g.gain.value=0;g.connect(MG);const nodes=c.mk(a,g);if(SND.mix[id]==null)SND.mix[id]=.5;g.gain.setTargetAtTime(SND.mix[id],a.currentTime,.3);AMB[id]={g:g,nodes:nodes};armSleep()}
+function chOff(id){const x=AMB[id];if(!x)return;delete AMB[id];x.g.gain.setTargetAtTime(0,AX.currentTime,.2);setTimeout(()=>{x.nodes.forEach(n=>{try{n.stop()}catch(e){}});try{x.g.disconnect()}catch(e){}},900)}
+function ambStopAll(){const ids=Object.keys(AMB);if(ids.length){SND.last=ids;saveSnd()}ids.forEach(chOff);clearTimeout(sleepT);sleepAt=0}
+function chToggle(id){if(AMB[id])chOff(id);else chOn(id);SND.last=Object.keys(AMB);saveSnd();sndPanel()}
+function setVol(id,v){SND.mix[id]=+v;if(AMB[id])AMB[id].g.gain.setTargetAtTime(+v,AX.currentTime,.05);saveSnd()}
+function setMaster(v){SND.av=+v;if(MG)MG.gain.setTargetAtTime(+v,AX.currentTime,.05);saveSnd()}
+function setSleep(m){SND.sleep=+m;saveSnd();armSleep();sndPanel()}
+function usePreset(n){Object.keys(AMB).forEach(chOff);const p=PRE[n];Object.keys(p).forEach(k=>{SND.mix[k]=p[k];chOn(k)});SND.last=Object.keys(AMB);saveSnd();sndPanel()}
+function ambAuto(on){if(!SND.auto)return;if(on){(SND.last&&SND.last.length?SND.last:['brown','rain']).forEach(chOn)}else if(Object.keys(AMB).length)ambStopAll();sndPanel()}
+const vol=id=>SND.mix[id]==null?.5:SND.mix[id];
+function sndPanel(){const e=document.getElementById('sndBody');if(!e)return;const run=Object.keys(AMB);
+ const so=[[0,'Off'],[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 hour'],[90,'1.5 hours']].map(x=>'<option value="'+x[0]+'"'+(SND.sleep==x[0]?' selected':'')+'>'+x[1]+'</option>').join('');
+ const prev=[['start','Timer start'],['pause','Timer pause'],['save','Session saved'],['pop','Task done'],['blip','Question logged'],['chime','Timer finished'],['levelup','Level up'],['ach','Achievement'],['boss','Boss defeated'],['freeze','Streak freeze'],['pen','Streak broken']];
+ e.innerHTML='<div class="card"><b>🎧 Now playing</b><div class="mut" style="margin:6px 0">'+(run.length?run.map(i=>CH.find(c=>c.id==i).n).join(' + '):'Nothing playing. Pick a preset or turn on a sound below.')+'</div>'+
+  '<div class="row"><button class="btn red" onclick="ambStopAll();sndPanel()">⏹ Stop all</button><label class="mut">Master volume <input type="range" min="0" max="1" step=".01" value="'+SND.av+'" oninput="setMaster(this.value)"></label>'+
+  '<label class="mut">Sleep timer <select onchange="setSleep(this.value)">'+so+'</select></label></div>'+
+  '<label class="mut"><input type="checkbox" '+(SND.auto?'checked':'')+' onchange="SND.auto=this.checked;saveSnd()"> Auto-play with the study timer (starts when you press Start, stops when you pause or stop)</label><div class="mut" id="sndLeft"></div></div>'+
+  '<div class="card"><b>Presets</b><div class="row">'+Object.keys(PRE).map(n=>'<button class="btn sec" onclick="usePreset(\''+n+'\')">'+n+'</button>').join('')+'</div></div>'+
+  '<div class="agrid">'+CH.map(c=>{const on=!!AMB[c.id];return '<div class="ach" style="'+(on?'border-color:var(--ac);box-shadow:0 0 18px rgba(var(--acr),.3)':'')+'"><div class="ai">'+c.i+'</div><b>'+c.n+'</b><div class="mut">'+c.d+'</div><div class="row"><button class="btn '+(on?'':'sec')+'" onclick="chToggle(\''+c.id+'\')">'+(on?'⏸ Stop':'▶ Play')+'</button><input type="range" min="0" max="1" step=".01" value="'+vol(c.id)+'" oninput="setVol(\''+c.id+'\',this.value)" style="flex:1;min-width:70px"></div></div>'}).join('')+'</div>'+
+  '<div class="card" style="margin-top:14px"><b>Research notes</b><p class="mut">Evidence is mixed, so treat these as personal preference. White and pink noise showed a small benefit on attention tasks mainly for people with ADHD symptoms, not for others. Binaural beats studies give inconsistent results and need stereo headphones. Keep the volume low and use whatever genuinely helps you concentrate.</p></div>'+
+  '<div class="card"><b>🔔 Sound effects</b><div class="row"><label class="mut"><input type="checkbox" '+(SND.sfx?'checked':'')+' onchange="SND.sfx=this.checked;saveSnd()"> Sound effects on</label>'+
+  '<label class="mut"><input type="checkbox" '+(SND.ui?'checked':'')+' onchange="SND.ui=this.checked;saveSnd()"> Tab-click ticks</label><label class="mut">Volume <input type="range" min="0" max="1" step=".01" value="'+SND.sv+'" oninput="SND.sv=+this.value;saveSnd()"></label></div>'+
+  '<div class="row">'+prev.map(p=>'<button class="btn sec" onclick="sfx(\''+p[0]+'\',true)">'+p[1]+'</button>').join('')+'</div></div>';
+ sndLeft()}
+function sndLeft(){const e=document.getElementById('sndLeft');if(e)e.textContent=sleepAt?'Fades out in about '+Math.max(1,Math.ceil((sleepAt-Date.now())/6e4))+' min':''}
+setInterval(sndLeft,15000);
+Object.assign(window,{SND,saveSnd,sfx,chToggle,setVol,setMaster,setSleep,usePreset,ambStopAll,sndPanel});
+
+const sec=document.createElement('section');sec.id='p-snd';sec.className='hide';sec.innerHTML='<div id="sndBody"></div>';document.querySelector('main').appendChild(sec);
+NAVG[1][1].splice(1,0,['snd','🎧','Focus Sounds']);pages.push(['snd','🎧 Focus Sounds']);
+if(document.getElementById('nav').children.length)buildNav();
+const _gp=window.gamePanels;window.gamePanels=function(){_gp();sndPanel()};
+const tl=[...document.querySelectorAll('#p-tut .how li')].find(x=>x.textContent.indexOf('Achievements:')==0);
+if(tl){const li=document.createElement('li');li.innerHTML='<b>Focus sounds:</b> the Focus Sounds tab has rain, ocean, fire, noise colours and more, with presets and a sleep timer. It can auto-play with your study timer.';tl.parentNode.insertBefore(li,tl)}
+
+const W=window,_ts=W.timerStart,_tp=W.timerPause,_tst=W.timerStop,_tt=W.toggleTodo,_aq=W.addQ,_am=W.addMock,_amn=W.addManual,_ab=W.addBoss,_adt=W.addTodo,_sh=W.show;let stopping=false,lastW=0;
+W.timerStart=function(){const was=!!(T&&T.since);_ts();if(!was){sfx('start');if(!(T&&T.brk))ambAuto(true)}};
+W.timerPause=function(){const was=!!(T&&T.since);_tp();if(was&&!stopping){sfx('pause');ambAuto(false)}};
+W.timerStop=function(){const had=!!T,n=state.sessions.length;stopping=true;_tst();stopping=false;if(had){ambAuto(false);if(state.sessions.length>n)sfx('save')}};
+W.toggleTodo=function(id){_tt(id);const t=state.todos.find(x=>x.id==id);if(t&&t.done)sfx('pop')};
+W.addQ=function(){const n=state.questions.length;_aq();if(state.questions.length>n)sfx('blip')};
+W.addMock=function(){const n=state.mocks.length;_am();if(state.mocks.length>n)sfx('save')};
+W.addManual=function(){const n=state.sessions.length;_amn();if(state.sessions.length>n)sfx('save')};
+W.addBoss=function(){const n=state.bosses.length;_ab();if(state.bosses.length>n)sfx('summon')};
+W.addTodo=function(){const n=state.todos.length;_adt();if(state.todos.length>n)sfx('blip')};
+W.show=function(p){_sh(p);sfx('tick')};
+setInterval(()=>{if(T&&T.cd&&T.since){const l=Math.ceil(T.target-elapsed());if(l<=5&&l>0&&l!=lastW){lastW=l;sfx('warn')}}},250);
+W.__snd={CH,SFX,PRE,chOn,chOff,AMB};
+})();
+</script><!-- ===== STUDY.OS Leaderboard add-on: paste this whole block just before </body> in index.html (after the main </script>) ===== -->
+<style>
+.lbr{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--bd);border-radius:10px}
+.lbr.me{background:rgba(var(--acr),.14);border:1px solid var(--ac)}
+.lbr .rk{width:34px;text-align:center;font-size:20px;font-weight:700}
+.lbr .nm{flex:1;min-width:0}.lbr .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .vl{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.lbt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lbt button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06101c;border:0}
+.lbw{color:#fbbf24;font-size:13px;margin:6px 0}
+</style>
+<script>
+(function(){
+/* ================= PASTE YOUR FIREBASE CONFIG HERE ================= */
+const FIREBASE_CONFIG = {
+   apiKey: "AIzaSyAWiskpbZxCGN_rL101E4b1UICszBdfgQw",
+  authDomain: "study-tracker-jee.firebaseapp.com",
+  projectId: "study-tracker-jee",
+  storageBucket: "study-tracker-jee.firebasestorage.app",
+  messagingSenderId: "743670105316",
+  appId: "1:743670105316:web:2ec0e295247d121ab658f1",
+  measurementId: "G-F2P4YHJ0LN"
+};
+/* =================================================================== */
+const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+const LB=Object.assign({room:'',nick:'',on:false},(()=>{try{return JSON.parse(localStorage.getItem('lb')||'{}')}catch(e){return{}}})());
+const saveLB=()=>localStorage.setItem('lb',JSON.stringify(LB));
+let FB=null,unsub=null,rows=[],tab='xp',msg='',busy=false,started=false,pubT=null;
+const cfgOk=()=>!!(FIREBASE_CONFIG&&FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.apiKey.indexOf('PASTE')<0&&FIREBASE_CONFIG.projectId.indexOf('PASTE')<0);
+async function fb(){
+ if(FB)return FB;
+ const [A,Au,F]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
+ const app=A.initializeApp(FIREBASE_CONFIG),auth=Au.getAuth(app);
+ if(auth.authStateReady)await auth.authStateReady();
+ if(!auth.currentUser)await Au.signInAnonymously(auth);
+ FB={F:F,db:F.getFirestore(app),auth:auth};return FB}
+function myStats(){
+ const now=new Date(),days={};for(let i=0;i<7;i++){const k=dkey(new Date(now-i*864e5));days[k]=Math.round(minsOn(k))}
+ const G=GAME||game();
+ return{name:LB.nick,xp:Math.round(G.xp),lv:lvInfo(G.xp).lv,streak:G.streak,days:days,
+  tm:Math.round(state.sessions.reduce((a,s)=>a+s.min,0)),q:state.questions.reduce((a,x)=>a+x.count,0),
+  bosses:(state.bosses||[]).filter(b=>b.done).length,ach:Object.keys(state.ach||{}).length,u:Date.now()}}
+async function publish(){
+ if(!LB.on||!cfgOk())return;
+ try{const f=await fb();await f.F.setDoc(f.F.doc(f.db,'rooms',LB.room,'players',f.auth.currentUser.uid),myStats());msg=''}
+ catch(e){msg='Could not upload your stats: '+(e.code||e.message)}
+ draw()}
+function schedule(){if(!LB.on)return;clearTimeout(pubT);pubT=setTimeout(publish,5000)}
+async function listen(){
+ if(!LB.on||!cfgOk())return;
+ try{const f=await fb();if(unsub)unsub();
+  unsub=f.F.onSnapshot(f.F.collection(f.db,'rooms',LB.room,'players'),s=>{rows=s.docs.map(d=>Object.assign({id:d.id},d.data()));msg='';draw()},
+   e=>{msg='Could not read the leaderboard: '+(e.code||e.message);draw()})}
+ catch(e){msg='Could not connect: '+(e.code||e.message);draw()}}
+async function lbJoin(){
+ const nick=(document.getElementById('lbNick').value||'').trim().slice(0,20),room=(document.getElementById('lbRoom').value||'').trim().toUpperCase();
+ if(!nick){msg='Enter a display name.';draw();return}
+ if(!/^[A-Z0-9-]{4,24}$/.test(room)){msg='Room code: 4 to 24 letters, numbers or dashes.';draw();return}
+ LB.nick=nick;LB.room=room;LB.on=true;saveLB();msg='Connecting...';draw();await publish();await listen();sfx&&sfx('save')}
+async function lbLeave(){
+ if(!confirm('Leave this room and remove your row from its leaderboard?'))return;
+ try{const f=await fb();await f.F.deleteDoc(f.F.doc(f.db,'rooms',LB.room,'players',f.auth.currentUser.uid))}catch(e){}
+ if(unsub){unsub();unsub=null}LB.on=false;rows=[];saveLB();msg='';draw()}
+function lbNew(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];document.getElementById('lbRoom').value=s}
+function lbTab(t){tab=t;draw()}
+function lbCopy(){const t='Join my STUDY.OS leaderboard! Open '+location.href.split('#')[0]+' > Leaderboard tab, and enter room code: '+LB.room;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{msg='Invite copied.';draw()}).catch(()=>{prompt('Copy this invite:',t)})}
+function weekMin(r){const now=new Date(),ks=[...Array(7)].map((_,i)=>dkey(new Date(now-i*864e5)));return ks.reduce((a,k)=>a+((r.days&&r.days[k])||0),0)}
+const METR={xp:['XP',r=>r.xp||0,v=>v.toLocaleString()+' XP'],wk:['This week',weekMin,v=>fmt(v)],st:['Streak',r=>{const k=dkey(new Date()),y=dkey(new Date(Date.now()-864e5));const d=r.days||{};return (d[k]>=120||d[y]>=120)?(r.streak||0):0},v=>v+' day'+(v==1?'':'s')],tm:['All-time study',r=>r.tm||0,v=>fmt(v)]};
+function draw(){
+ const e=document.getElementById('lbBody');if(!e)return;
+ if(!cfgOk()){e.innerHTML='<div class="card"><b>Leaderboard setup needed</b><p class="mut">Firebase is not connected yet. Open <code>index.html</code>, find <code>FIREBASE_CONFIG</code> in the leaderboard block near the end, and paste your own values from the Firebase console.</p></div>';return}
+ const me=FB&&FB.auth.currentUser?FB.auth.currentUser.uid:null;
+ let h='';
+ if(msg)h+='<div class="lbw">'+esc(msg)+'</div>';
+ if(!LB.on){
+  h+='<div class="card"><b>Join a leaderboard</b><p class="mut">Friends who enter the same room code see each other. Only summary numbers are shared: name, XP, level, streak, study minutes, questions solved, bosses and badges. Journal, notes and subjects never leave your device.</p>'+
+   '<div class="row"><input id="lbNick" placeholder="Display name" maxlength="20" value="'+esc(LB.nick||state.name||'')+'"><input id="lbRoom" placeholder="Room code" maxlength="24" value="'+esc(LB.room)+'" style="text-transform:uppercase"><button class="btn sec" onclick="lbNew()">🎲 New code</button><button class="btn" onclick="lbJoin()">Join</button></div></div>'}
+ else{
+  const m=METR[tab],list=rows.map(r=>({r:r,v:m[1](r)})).sort((a,b)=>b.v-a.v||(b.r.xp||0)-(a.r.xp||0));
+  h+='<div class="card"><div class="row"><b style="flex:1">🏅 Room '+esc(LB.room)+' · '+rows.length+' player'+(rows.length==1?'':'s')+'</b><button class="btn sec" onclick="lbCopy()">📋 Copy invite</button><button class="btn red" onclick="lbLeave()">Leave</button></div>'+
+   '<div class="lbt">'+Object.keys(METR).map(k=>'<button class="btn sec'+(k==tab?' on':'')+'" onclick="lbTab(\''+k+'\')">'+METR[k][0]+'</button>').join('')+'</div>'+
+   (list.length?list.map((o,i)=>{const r=o.r,L=Math.min(100,Math.max(1,r.lv||1));return '<div class="lbr'+(r.id==me?' me':'')+'"><div class="rk">'+(['🥇','🥈','🥉'][i]||(i+1))+'</div><div class="nm"><b>'+esc(r.name||'Player')+(r.id==me?' (you)':'')+'</b><span class="mut">LVL '+L+' · '+esc(RANKS[L-1]||'')+' · 🔥 '+(r.streak||0)+' · ⚔ '+(r.bosses||0)+' · 🏆 '+(r.ach||0)+'</span></div><div class="vl">'+m[2](o.v)+'</div></div>'}).join(''):'<p class="mut">Waiting for data...</p>')+
+   '<p class="mut" style="margin-top:10px">Your row updates a few seconds after you save anything. Stats come from each person\'s own device, so this works on trust.</p></div>'}
+ e.innerHTML=h}
+Object.assign(window,{lbJoin,lbLeave,lbNew,lbTab,lbCopy});
+const sec=document.createElement('section');sec.id='p-lb';sec.className='hide';sec.innerHTML='<div id="lbBody"></div>';document.querySelector('main').appendChild(sec);
+const grp=NAVG.find(g=>g[0]=='Game');grp[1].push(['lb','🏅','Leaderboard']);pages.push(['lb','🏅 Leaderboard']);
+if(document.getElementById('nav').children.length)buildNav();
+const _gp=window.gamePanels;
+window.gamePanels=function(){_gp();draw();if(!started){started=true;if(LB.on&&cfgOk()){listen();publish()}}};
+const _sv=window.save;window.save=function(){_sv.apply(this,arguments);schedule()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&LB.on)publish()});
+window.__lb={draw:draw,setRows:r=>{rows=r},LB:LB,cfgOk:cfgOk};
+})();
 </script></body></html>
